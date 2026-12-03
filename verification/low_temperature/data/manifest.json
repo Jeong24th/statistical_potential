@@ -83,7 +83,11 @@
     "scope": "Fixed-coordinate audit of nine original-search configurations; four independent zero-temperature multistart mode candidates; no global-minimum certificate."
   },
   "updated_source_lf_sha256": {
-    "phase_diagram.py": "cfd0dbce9b7bfae5bdf5b6667ce66a995d6d80eb3d9c5a7c2f7ba1805c35b2a7"
+    "phase_diagram.py": "cfd0dbce9b7bfae5bdf5b6667ce66a995d6d80eb3d9c5a7c2f7ba1805c35b2a7",
+    "melting_analysis.py": "b25930704b474b124ba3b58ca4632e1036587806e6eb26486ffd35a07af6e3bd"
   },
-  "updated_source_note": "The Figure 5 plotting entry point changed. The original search functions, parameters, selection rule and ratio cache are retained; source_sha256 and source_lf_sha256 identify the original files."
+  "updated_source_note": "Figure plotting uses the selected configurations and archived 80-digit forces. Original search functions and case records are retained. The original Fig. 4 cache identified in source_sha256 is in data/original; figure_cache_sha256 identifies the active plotting cache.",
+  "figure_cache_sha256": {
+    "melting_analysis_cache_N55.npz": "1d3bf724601365672105b4a6d867f9d2daf16b0ab5f76006130a9bbcca99388b"
+  }
 }

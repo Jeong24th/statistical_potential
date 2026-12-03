@@ -3,9 +3,10 @@ Melting analysis: force magnitude vs temperature.
 For each beta, minimize V_total and compute pairwise statistical forces.
 Track total force magnitude, attractive/repulsive decomposition.
 
-Usage: python melting_force.py [<N>]
+Usage: python melting_analysis.py [<N>]
 """
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -28,6 +29,12 @@ plt.rcParams.update({
     'xtick.direction': 'in',
     'ytick.direction': 'in',
 })
+
+if N == 55:
+    plt.rcParams.update({'text.usetex': False, 'font.family': 'DejaVu Serif',
+                         'axes.linewidth': 0.6, 'pdf.fonttype': 42,
+                         'xtick.major.width': plt.rcParamsDefault['xtick.major.width'],
+                         'ytick.major.width': plt.rcParamsDefault['ytick.major.width']})
 
 # ── V_total and forces ────────────────────────────────────────
 def get_params(beta):
@@ -176,6 +183,45 @@ def compute_forces(pc, sigma2, beta_phi):
         'F_net_radial_outer': np.mean(np.abs(F_net_radial[np.linalg.norm(pc, axis=1) > 0.5])),
     }
 
+def archived_n55_results(betas):
+    """Summarize the published configurations and their 80-digit signed forces."""
+    data = SCRIPT_DIR / 'verification' / 'low_temperature' / 'data'
+    configs = json.loads((data / 'configurations.json').read_text())
+    references = json.loads((data / 'reference_results.json').read_text())
+    rows = []
+    with np.load(data / 'reference_forces.npz') as forces:
+        for beta in betas:
+            case = f'phi_{beta:g}'.replace('.', 'p')
+            if beta == 0.7:
+                case = 'phase_phi_0p7'
+            elif case + '_refined' in configs:
+                case += '_refined'
+            positions = np.asarray(configs[case]['positions'])
+            radii = np.linalg.norm(positions, axis=1)
+            signed = forces[case]
+            positive = signed[signed > 0]
+            negative = signed[signed < 0]
+            strongest = signed[np.argmax(np.abs(signed))]
+            _, wp, _ = get_params(beta)
+            # Evaluate the radial net force from the same signed pair forces.
+            i, j = np.triu_indices(len(positions), 1)
+            dr = positions[j] - positions[i]
+            vectors = signed[:, None] * dr / np.linalg.norm(dr, axis=1)[:, None]
+            net = np.zeros_like(positions)
+            np.add.at(net, i, vectors)
+            np.add.at(net, j, -vectors)
+            radial = np.divide(np.sum(net * positions, axis=1), radii,
+                               out=np.zeros_like(radii), where=radii > 0.01)
+            rows.append(dict(beta=beta, T=1/beta, Vmin=references[case]['V_high'],
+                             omega_phi=wp, r_min=radii.min(), shell_r=radii.mean(),
+                             F_att=positive.sum(), F_rep=-negative.sum(),
+                             F_total=np.abs(signed).sum(), F_max=abs(strongest),
+                             F_max_is_att=strongest > 0, n_att=len(positive),
+                             n_rep=len(negative), F_net_radial_mean=np.abs(radial).mean(),
+                             F_net_radial_outer=np.abs(radial[radii > 0.5]).mean()))
+    return rows
+
+
 # ── Scan beta ─────────────────────────────────────────────────
 betas = [0.3, 0.4, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.9, 1.0, 1.2, 1.5, 1.6, 1.65, 1.7, 1.8, 2.0, 2.5, 3.0]
 cache_file = SCRIPT_DIR / f'melting_analysis_cache_N{N}.npz'
@@ -192,6 +238,11 @@ if cache_file.exists():
         for i in range(len(betas)):
             results.append({key: cached[key][i].item() for key in cache_keys})
         print(f"Loaded {cache_file.name}", flush=True)
+
+if not results and N == 55:
+    results = archived_n55_results(betas)
+    np.savez(cache_file, betas=np.asarray(betas),
+             **{key: np.asarray([row[key] for row in results]) for key in cache_keys})
 
 if not results:
     print(f"N={N}, scanning beta ...", flush=True)
@@ -300,10 +351,12 @@ def plot_pair_counts(ax):
 def shade_regimes(ax, show_labels=False):
     """Shade the N=55 structural regimes across a shared temperature axis."""
     xlo, xhi = 0.30, 3.42
+    gi = 1 / 0.7356
+    ip = (1 / 1.60 + 1 / 1.65) / 2
     regimes = [
-        (xlo, 0.60, '#f5d7df', 'P'),
-        (0.60, 1.50, '#f6ecd0', 'I'),
-        (1.50, xhi, '#dce9f5', 'G'),
+        (xlo, ip, '#f5d7df', 'P'),
+        (ip, gi, '#f6ecd0', 'I'),
+        (gi, xhi, '#dce9f5', 'G'),
     ]
     for left, right, color, label in regimes:
         ax.axvspan(left, right, color=color, alpha=0.62, lw=0, zorder=0)
@@ -312,7 +365,7 @@ def shade_regimes(ax, show_labels=False):
             ax.text((left + right) / 2, label_y, label,
                     transform=ax.get_xaxis_transform(), ha='center', va='top',
                     fontsize=10, fontweight='bold', color='0.25')
-    for boundary in (0.60, 1.50):
+    for boundary in (ip, gi):
         ax.axvline(boundary, color='0.35', ls='--', lw=0.8, zorder=1)
     ax.set_xlim(xlo, xhi)
 
@@ -366,12 +419,18 @@ print(f"\nSaved melting_force_N{N}.pdf / .png to {OUTPUT_DIR}")
 # ── SM figure: Attraction/Repulsion ratio (moved from main Fig 3) ──
 fig_sm, ax_sm = plt.subplots(1, 1, figsize=(4, 3))
 ratios = [r['F_att']/r['F_rep'] if r['F_rep']>0 else 0 for r in results]
-ax_sm.plot(T_arr, ratios, 'go-', ms=6, lw=1.8)
-ax_sm.axhline(1.0, color='grey', ls='--', lw=0.8)
-ax_sm.set_xlabel(r'$k_{\rm B}T\,/\,\hbar\omega$')
-ax_sm.set_ylabel(r'$\sum|F_{\rm att}|\,/\,\sum|F_{\rm rep}|$')
-ax_sm.set_title(rf'$N={N}$', fontsize=11)
-ax_sm.set_ylim(bottom=0)
+if N == 55:
+    ax_sm.plot(T_arr, ratios, 'o-', color='#7a216c', ms=4)
+    ax_sm.set(xlabel=r'$k_{\rm B}T\,/\,\hbar\omega$',
+              ylabel=r'$\sum |F_{\rm att}|\,/\,\sum |F_{\rm rep}|$',
+              title=r'$N=55$', ylim=(0, 1.05))
+else:
+    ax_sm.plot(T_arr, ratios, 'go-', ms=6, lw=1.8)
+    ax_sm.axhline(1.0, color='grey', ls='--', lw=0.8)
+    ax_sm.set_xlabel(r'$k_{\rm B}T\,/\,\hbar\omega$')
+    ax_sm.set_ylabel(r'$\sum|F_{\rm att}|\,/\,\sum|F_{\rm rep}|$')
+    ax_sm.set_title(rf'$N={N}$', fontsize=11)
+    ax_sm.set_ylim(bottom=0)
 fig_sm.savefig(OUTPUT_DIR / f'fig_SM_ratio_N{N}.pdf', dpi=600, bbox_inches='tight')
 print(f"Saved fig_SM_ratio_N{N}.pdf")
 

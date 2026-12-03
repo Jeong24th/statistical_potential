@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 def run_one(beta):
     name = f'phi_{beta:.12g}'.replace('.','p')
     path = OUT / f'{name}_optimization.npz'
-    with np.load(CODE/'melting_analysis_cache_N55.npz') as c:
+    with np.load(ROOT/'data'/'original'/'melting_analysis_cache_N55.npz') as c:
         found = np.flatnonzero(np.abs(c['betas']-beta)<1e-13)
         old = {k:c[k][found[0]].item() for k in c.files if k!='betas'} if len(found) else None
     if not path.exists():
@@ -71,7 +71,7 @@ if __name__=='__main__':
     if args.workers<1:ap.error('--workers must be positive')
     verify_inputs()
     OUT=set_output(args.output)
-    with np.load(CODE/'melting_analysis_cache_N55.npz') as a, np.load(CODE/'phase_diagram_cache.npz') as b:
+    with np.load(ROOT/'data'/'original'/'melting_analysis_cache_N55.npz') as a, np.load(CODE/'phase_diagram_cache.npz') as b:
         betas=sorted(set(a['betas'].tolist()+b['beta_values'].tolist()))
     if args.betas is not None:
         if not set(args.betas)<=set(betas):ap.error('--betas must be in the original grid')
@@ -89,6 +89,6 @@ if __name__=='__main__':
                   formula='Kij=exp(-rij^2/(2*sinh(beta))); f_ij=2*rij*Kij*(K^-1)ij/sinh(beta)^2; f>0 attraction',
                   precisions_decimal=[50,80],beta_values=betas,
                   sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                    [CODE/'melting_analysis.py',CODE/'phase_diagram.py',CODE/'melting_analysis_cache_N55.npz',CODE/'phase_diagram_cache.npz']},
+                    [CODE/'melting_analysis.py',CODE/'phase_diagram.py',ROOT/'data'/'original'/'melting_analysis_cache_N55.npz',CODE/'phase_diagram_cache.npz']},
                   numpy=np.__version__,mpmath=mp.__version__)
     (OUT/'metadata.json').write_text(json.dumps(metadata,indent=2))

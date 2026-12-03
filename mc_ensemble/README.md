@@ -37,7 +37,7 @@ For N=55, the pooled probability that a shot has an attractive strongest canonic
 bond crosses one half at \(k_{\rm B}T_\times/(\hbar\omega)=0.661\)
 (95% block-bootstrap interval 0.653–0.671). The three long
 runs give 0.6597, 0.6595 and 0.6660, with an rms spread of 0.003 about their mean.
-The unperturbed pooled crossing of 0.639 in Table S4 comes from three separate
+The unperturbed pooled crossing of 0.639 in Table S3 comes from three separate
 [robustness runs](../verification/revision_followup/README.md).
 For N=6 the probability stays below 0.07 at all sampled temperatures. The radial
 marginals remain unimodal and nearly temperature-independent across the structural

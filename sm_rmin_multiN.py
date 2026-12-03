@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({
-    'text.usetex': True, 'font.family': 'serif', 'font.size': 11,
+    'text.usetex': False, 'font.family': 'serif', 'font.size': 11,
     'axes.linewidth': 0.8, 'xtick.direction': 'in', 'ytick.direction': 'in',
 })
 
@@ -86,7 +86,9 @@ def find_min(N, bp, wp, n_seeds=300):
     return np.min(np.linalg.norm(best_x, axis=1))
 
 # ── Scan ──
+import json
 import os
+from pathlib import Path
 N_values = [28, 36, 45, 55]
 # Refined beta grid (denser near transitions in 0.6-1.7); ~24 points
 betas = [0.30, 0.40, 0.50, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90,
@@ -125,7 +127,12 @@ for N in N_values:
     rmin_vals = []
     for beta in betas:
         bp, wp = get_params(beta)
-        rm = find_min(N, bp, wp, n_seeds=N_SEEDS)
+        if N == 55 and beta == 0.7:
+            data = Path(__file__).resolve().parent / 'verification/low_temperature/data'
+            selected = json.loads((data / 'configurations.json').read_text())['phase_phi_0p7']
+            rm = np.linalg.norm(selected['positions'], axis=1).min()
+        else:
+            rm = find_min(N, bp, wp, n_seeds=N_SEEDS)
         rmin_vals.append(rm)
         print(f"  beta={beta:.3f}  r_min={rm:.4f}", flush=True)
     results[N] = np.array(rmin_vals)

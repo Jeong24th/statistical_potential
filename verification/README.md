@@ -19,8 +19,8 @@ The retained numerical comparisons are:
 
 | Current result | Reproduction |
 |---|---|
-| N = 55 canonical/minimum-norm comparison, Table S3 in Section 4 | `low_temperature/review_checks.py self-stress` |
-| N = 4 lifting table, Table S2 in Section 3 | `revision_followup/lifting_checks.py` |
+| N = 55 canonical/minimum-norm comparison, Table S2 in Section 4 | `low_temperature/review_checks.py self-stress` |
+| N = 4 lift illustrated in Fig. S16(c), Section 3 | `revision_followup/lifting_checks.py` |
 
 The cluster-separability statement is limited to the following: in D >= 2,
 any cluster-separable central decomposition must contain attraction for some

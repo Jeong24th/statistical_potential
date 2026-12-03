@@ -64,6 +64,8 @@ for key, v in cfg.items():
     if not key.startswith("phi_") or key.endswith("refined"):
         continue
     use = f"{key}_refined" if f"{key}_refined" in cfg else key
+    if key == "phi_0p7":
+        use = "phase_phi_0p7"  # The independent Fig. 5 search found a lower minimum.
     X = np.array(cfg[use]["positions"])
     rmsd, dmax = align(X, ground)
     sm = shell_means(X) - shell_means(ground)

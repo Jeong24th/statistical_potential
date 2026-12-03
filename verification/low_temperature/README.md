@@ -61,6 +61,15 @@ temperatures unique to Fig. 5. The phase group has 13 independently searched
 N = 55 configurations, of which three are already in the main group. The refined
 group adds three cases. Thus 22 + 13 - 3 + 3 = 35 distinct configurations.
 
+At phi = 0.70, the original Fig. 4 search (`phi_0p7`, 315 starts) reached the
+two-inner-particle minimum with V = 225.5640284. The Fig. 5 search
+(`phase_phi_0p7`, 1000 starts) reached the central-particle minimum with
+V = 225.5349463. Fig. 4 and its supplementary diagnostics use the latter
+configuration. The audit retains both coordinate sets and all 35 case keys.
+The original Fig. 4 binary64 cache is preserved in `data/original/` for
+the search reconstruction. Run `python verification/low_temperature/gi_crossing.py`
+to relax both branches and locate their crossing between phi = 0.72 and 0.74.
+
 The original caches did **not** save coordinates. The supplied scan coordinates
 were reconstructed using the original deterministic multistart searches; they
 are not represented as the original unsaved figure coordinates. Comparing an
@@ -147,7 +156,7 @@ not silently replace their plotted numbers or regenerate manuscript figures.
 ## Follow-up: self-stress, smaller closed shells, and the flat-kernel limit
 
 The self-stress comparison below is the N = 55 canonical/minimum-norm comparison
-of Supplementary Note 7, Section 4 (Table S3).
+of Supplementary Note 7, Section 4 (Table S2).
 
 `review_checks.py` extends the original N = 55 audit. The supplied
 `data/review_reference.json` contains the nine reconstructed configurations for

@@ -11,7 +11,7 @@ Reproducibility code for the accompanying statistical-potential manuscript. The 
 - `melting_analysis.py` — two-panel \(N=55\) temperature scan with shared structural-regime shading (Fig. 4), complementary SI diagnostics, and the \(N=6\) comparison.
 - `phase_diagram.py` — dominant-force sign at each of the 702 sampled configurations (Fig. 5). All 162 samples in the three coldest columns use extended-precision results. [Grid, coordinates, precision checks and plotting instructions](verification/figure5/README.md)
 
-The Fig. 3 scripts run fresh minimizations, and the Fig. 4 script reads the original `melting_analysis_cache_N55.npz`. The final figures use 80-digit pair forces, with refined coordinates for both Fig. 3 panels (φ = 2) and the three coldest Fig. 4 points (φ = 2, 2.5, 3). [Low-temperature verification data and commands](verification/low_temperature/README.md)
+The Fig. 3 scripts run fresh minimizations. For Fig. 4 and supplementary Figs. S9 and S11, run `python melting_analysis.py 55`. The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, including the refined coordinates at φ = 2, 2.5 and 3. At φ = 0.70 these figures, S6, S12, S13 and S14 use the lower minimum found in the independent Fig. 5 search (V = 225.5349463). Fig. 5 already used this configuration. The three coldest Fig. 4 points and both Fig. 3 panels (φ = 2) use refined coordinates. [Low-temperature verification data and commands](verification/low_temperature/README.md)
 
 ## Supplementary figures and diagnostics
 
@@ -22,7 +22,7 @@ The Fig. 3 scripts run fresh minimizations, and the Fig. 4 script reads the orig
 - `sm_shell_radii_and_histogram.py` — shell-radius comparison and distance-resolved attractive fraction.
 - `sm_shell_radii_vs_temp.py` — shell radii versus temperature.
 - `sm_temperature.py` — temperature evolution of canonical forces and strongest bonds.
-- `sm_structural_transition.py` — \(N=55\) structural order parameter and representative configurations.
+- `sm_structural_transition.py` — \(N=55\) structural order parameter and representative configurations (Figs. S12 and S13). The default reads the archived scan, and `--search` repeats the original multistart calculation with the additional Fig. 5 candidate at φ = 0.70.
 
 ## Ensemble Monte Carlo
 
@@ -34,7 +34,7 @@ SI figures. The three long N=55 runs give a pooled crossover at
 \(k_{\rm B}T_\times/(\hbar\omega)=0.661\) (95% block-bootstrap interval 0.653–0.671).
 The radial marginals remain unimodal across the structural level crossings.
 The separate robustness runs have an unperturbed pooled crossover of 0.639
-(Table S4). See [ensemble runs](mc_ensemble/README.md) and
+(Table S3). See [ensemble runs](mc_ensemble/README.md) and
 [robustness checks](verification/revision_followup/README.md).
 
 ## Supplementary Note 7 checks
@@ -51,9 +51,9 @@ temperature the Gaussian kernel matrix is positive definite for distinct
 positions. Those derivatives therefore have the same limit along every lift to
 a given planar configuration of distinct particles.
 
-- The retained N = 55 canonical/minimum-norm comparison (Table S3, Section 4) is reproduced by
+- The retained N = 55 canonical/minimum-norm comparison (Table S2, Section 4) is reproduced by
   `verification/low_temperature/review_checks.py self-stress`.
-- The retained N = 4 lifting table (Table S2, Section 3) is reproduced by
+- The N = 4 example in Fig. S16(c) (Section 3) is reproduced by
   `verification/revision_followup/lifting_checks.py`.
 
 See [verification/README.md](verification/README.md) for conventions and limitations.

@@ -171,11 +171,17 @@ def verify_inputs():
             raise ValueError(f'Input-data checksum mismatch: {name}')
     for name,expected in manifest['source_sha256'].items():
         # Git checkouts may normalize LF/CRLF; compare normalized text if necessary.
-        content=(CODE/name).read_bytes()
+        source_path = CODE / name
+        if name == 'melting_analysis_cache_N55.npz':
+            source_path = ROOT / 'data' / 'original' / name
+        content = source_path.read_bytes()
         if hashlib.sha256(content).hexdigest()!=expected:
             allowed = {manifest['source_lf_sha256'].get(name),
                        manifest.get('updated_source_lf_sha256', {}).get(name)}
             normalized = hashlib.sha256(content.replace(b'\r\n', b'\n')).hexdigest()
             if not name.endswith('.py') or normalized not in allowed:
                 raise ValueError(f'Original source/cache checksum mismatch: {name}')
+    for name, expected in manifest.get('figure_cache_sha256', {}).items():
+        if hashlib.sha256((CODE / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f'Figure cache checksum mismatch: {name}')
     return manifest

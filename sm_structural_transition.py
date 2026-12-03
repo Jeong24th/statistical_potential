@@ -1,7 +1,10 @@
 """
-SM: Structural phase transition of the V_total global minimum (C -> D -> T)
+SM: Structural phase transition of the lowest sampled V_total configurations (G -> I -> P)
 Generates fig_SM_rmin_order.pdf and fig_SM_struct_configs.pdf
 """
+import argparse
+import json
+from pathlib import Path
 import os
 import numpy as np
 from scipy.optimize import minimize
@@ -10,7 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({
-    'text.usetex': True, 'font.family': 'serif', 'font.size': 10,
+    'text.usetex': False, 'font.family': 'serif', 'font.size': 10,
     'axes.linewidth': 0.8, 'xtick.direction': 'in', 'ytick.direction': 'in',
     'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
 })
@@ -130,34 +133,49 @@ betas_scan = sorted(set(
     snapshot_betas  # ensure all snapshot betas are included
 ))
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--search', action='store_true', help='repeat the multistart scan at each temperature')
+args = parser.parse_args()
+repo = Path(__file__).resolve().parent
+data = repo / 'verification' / 'low_temperature' / 'data'
+archive = json.loads((data / 'configurations.json').read_text())
+reference = json.loads((data / 'reference_results.json').read_text())
+scan = json.loads((repo / 'verification/revision_followup/structural_scan_radii.json').read_text())
+archived_radii = {row['phi']: row for row in scan['rows']}
+selected = np.asarray(archive['phase_phi_0p7']['positions'])
+
+
+def radii_row(beta, energy, positions):
+    phase, r_min = classify(positions)
+    radii = np.sort(np.linalg.norm(positions, axis=1))
+    boundaries = np.flatnonzero(np.diff(radii) > 0.15)
+    start = boundaries[-1] + 1 if boundaries.size else 0
+    return beta, energy, r_min, phase, radii[start:].mean()
+
+
 results = []
 configs = {}
-
-print(f"Scanning {len(betas_scan)} beta values for N={N}...")
-for i, beta in enumerate(betas_scan):
-    bp, wp, s2 = get_params(beta)
-    vf, pc = find_min(bp, wp, s2, n_seeds=300)
-    phase, r_min = classify(pc)
-    # Outer shell radius
-    radii = np.linalg.norm(pc, axis=1)
-    sorted_r = np.sort(radii)
-    shell_start = 0
-    shells = []
-    for ii in range(1, N):
-        if sorted_r[ii] - sorted_r[ii-1] > 0.15:
-            shells.append((shell_start, ii)); shell_start = ii
-    shells.append((shell_start, N))
-    r_outer = np.mean(sorted_r[shells[-1][0]:shells[-1][1]])
-    results.append((beta, vf, r_min, phase, r_outer))
-
-    for sb in snapshot_betas:
-        if abs(beta - sb) < 0.005:
-            configs[sb] = pc.copy()
-
-    if i % 5 == 0:
-        print(f"  [{i+1}/{len(betas_scan)}] beta={beta:.2f}  r_min={r_min:.3f}  ({phase})", flush=True)
-
-print("Scan complete.", flush=True)
+for beta in betas_scan:
+    case = 'phase_phi_0p7' if beta == 0.7 else f'phi_{beta:g}'.replace('.', 'p')
+    if args.search:
+        bp, wp, s2 = get_params(beta)
+        energy, positions = find_min(bp, wp, s2, n_seeds=300)
+        if beta == 0.7 and reference[case]['V_high'] < energy:
+            energy, positions = reference[case]['V_high'], selected
+        row = radii_row(beta, energy, positions)
+    elif beta == 0.7:
+        positions = selected
+        row = radii_row(beta, reference[case]['V_high'], positions)
+    else:
+        saved = archived_radii[beta]
+        energy = None
+        if beta in snapshot_betas:
+            positions = np.asarray(archive[case]['positions'])
+            energy = reference[case]['V_high']
+        row = (beta, energy, saved['r_min'], saved['regime'], saved['r_outer'])
+    results.append(row)
+    if beta in snapshot_betas:
+        configs[beta] = positions
 
 # ===== Figure 1: r_min order parameter =====
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
@@ -184,13 +202,13 @@ r_outer_arr = [r[4] for r in results]
 ax.plot(betas_arr, r_outer_arr, 'k-o', ms=3, lw=1.0, markeredgewidth=0.3,
         label='Outermost shell', zorder=4, alpha=0.8)
 
-ax.set_xlabel(r'$\beta\hbar\omega$')
+ax.set_xlabel(r'$\varphi$')
 ax.set_ylabel(r'Shell radius $/\, a_0$')
 ax.legend(fontsize=9, loc='center right')
 ax.set_xlim(0, 2.65)
 ax.set_ylim(-0.1, 3.6)
 
-ax.axvline(0.67, color='gray', ls='--', lw=0.6, alpha=0.5)
+ax.axvline(0.7356, color='gray', ls='--', lw=0.6, alpha=0.5)
 ax.axvline(1.63, color='gray', ls='--', lw=0.6, alpha=0.5)
 
 fig.savefig(os.path.join(out, f'fig_SM_rmin_order.pdf'), dpi=600, bbox_inches='tight')
@@ -214,9 +232,14 @@ for idx, beta in enumerate(snapshot_betas):
             vf = v; break
 
     ax.plot(pc[:, 0], pc[:, 1], 'ko', ms=3.5, markeredgewidth=0.3)
+    inner = np.linalg.norm(pc, axis=1) < 0.58
+    ax.add_patch(plt.Circle((0, 0), 0.58, fill=False, edgecolor='#395f83',
+                            linestyle='--', linewidth=0.7))
+    ax.plot(pc[inner, 0], pc[inner, 1], 'o', color='#205ba0',
+            markeredgecolor='#102e50', ms=4, markeredgewidth=0.35)
     ax.set_xlim(-4, 4); ax.set_ylim(-4, 4); ax.set_aspect('equal')
 
-    title = r'$\beta\hbar\omega=%.2f$  (%s)' % (beta, phase)
+    title = r'$\varphi=%.2f$  (%s)' % (beta, phase)
     if vf is not None:
         title += r'  $V=%.2f$' % vf
     ax.set_title(title, fontsize=10)
