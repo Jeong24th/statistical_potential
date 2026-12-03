@@ -5,23 +5,23 @@ Reproducibility code for the accompanying statistical-potential manuscript. The 
 ## Main-text figures
 
 - `main_fig_N3_schematic.py` — geometric sign criterion for the canonical \(N=3\) force decomposition (Fig. 1).
-- `main_fig_N6_combined.py` — one-body density, conditional density, effective-potential minimum, and dominant forces for \(N=6\) (Fig. 2).
-- `vtotal_minimize.py` — minimization of \(V_{\rm total}(X)\), shell structure, and all canonical pair forces (Fig. 3).
-- `strongest_bond.py` — strongest canonical pair force on each particle (Fig. 3).
+- `main_fig_N6_combined.py` — one-body density, negative log conditional density, effective-potential minimum, and dominant forces for \(N=6\) (Fig. 2).
+- `verification/low_temperature/plot_force_figures.py` — both panels of Fig. 3 from the archived refined \(N=55\), \(\varphi=2\) configuration and its 80-digit pair forces. The same command produces Figs. S8 and S15.
 - `melting_analysis.py` — two-panel \(N=55\) temperature scan with shared structural-regime shading (Fig. 4), complementary SI diagnostics, and the \(N=6\) comparison.
 - `phase_diagram.py` — dominant-force sign at each of the 702 sampled configurations (Fig. 5). All 162 samples in the three coldest columns use extended-precision results. [Grid, coordinates, precision checks and plotting instructions](verification/figure5/README.md)
 
-The Fig. 3 scripts run fresh minimizations. For Fig. 4 and supplementary Figs. S9 and S11, run `python melting_analysis.py 55`. The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, including the refined coordinates at φ = 2, 2.5 and 3. At φ = 0.70 these figures, S6, S12, S13 and S14 use the lower minimum found in the independent Fig. 5 search (V = 225.5349463). Fig. 5 already used this configuration. The three coldest Fig. 4 points and both Fig. 3 panels (φ = 2) use refined coordinates. [Low-temperature verification data and commands](verification/low_temperature/README.md)
+`vtotal_minimize.py` and `strongest_bond.py` run independent binary64 minimizations for comparison. For Fig. 4 and supplementary Figs. S9 and S11, run `python melting_analysis.py 55`. The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, including the refined coordinates at φ = 2, 2.5 and 3. At φ = 0.70 these figures, S6, S12, S13 and S14 use the lower minimum found in the independent Fig. 5 search (V = 225.5349463). Fig. 5 already used this configuration. The three coldest Fig. 4 points and both Fig. 3 panels (φ = 2) use refined coordinates. [Low-temperature verification data and commands](verification/low_temperature/README.md)
 
 ## Supplementary figures and diagnostics
 
 - `sm_1body.py` — one-body densities.
-- `sm_density.py` — conditional \(N\)-body densities, \(-\ln|\Psi_0|^2\).
+- `sm_density.py` — negative log conditional ground-state densities, shifted to zero at each grid minimum (Fig. S2).
 - `sm_multiN.py` — force networks and strongest bonds across closed shells.
 - `sm_rmin_multiN.py` — innermost-shell radius across particle number.
-- `sm_shell_radii_and_histogram.py` — shell-radius comparison and distance-resolved attractive fraction.
+- `sm_shell_radii_and_histogram.py` — shell-radius comparison (Fig. S5).
 - `sm_shell_radii_vs_temp.py` — shell radii versus temperature.
-- `sm_temperature.py` — temperature evolution of canonical forces and strongest bonds.
+- `sm_temperature.py` — temperature evolution of the \(N=6\) canonical forces (Fig. S7) and an independent binary64 strongest-bond search for \(N=55\).
+- `verification/low_temperature/plot_force_figures.py` — published \(N=55\) dominant bonds at four temperatures (Fig. S8) and distance-binned attractive and repulsive pairs at \(\varphi=2\) (Fig. S15).
 - `sm_structural_transition.py` — \(N=55\) structural order parameter and representative configurations (Figs. S12 and S13). The default reads the archived scan, and `--search` repeats the original multistart calculation with the additional Fig. 5 candidate at φ = 0.70.
 
 ## Ensemble Monte Carlo
@@ -80,11 +80,11 @@ support a universal threshold at N = 55.
 [`verification/revision_followup/`](verification/revision_followup/README.md) contains
 the calculations supporting the manuscript: the distance between the finite-temperature
 mode and the zero-temperature mode for N = 55 as a function of temperature (full-configuration
-comparison after optimal rotation and particle assignment), the N = 3 obtuse-triangle
+comparison after optimal rotation, reflection and particle assignment), the N = 3 obtuse-triangle
 probability versus temperature (a parameter-free prediction for single-shot experiments),
 the robustness of the shot-by-shot bond statistics against position noise, temperature
 misassignment and a missed atom, evaluated on stored Monte Carlo configurations, and the
-dimensional-lifting checks of the canonical pair decomposition (the retained N = 4 table
+dimensional-lifting checks of the canonical pair decomposition (the N = 4 example in Fig. S16(c)
 and additional N = 55 diagnostics). The stored robustness shots are available from the
 authors; the repository supplies their SHA-256 checksums, generation scripts and summary
 results, not those three shot files.
@@ -108,8 +108,6 @@ results, not those three shot files.
 # Main-text figures
 python main_fig_N3_schematic.py
 python main_fig_N6_combined.py
-python vtotal_minimize.py 2 55
-python strongest_bond.py 55 2
 python melting_analysis.py 55
 python phase_diagram.py
 
@@ -124,12 +122,15 @@ python sm_shell_radii_vs_temp.py
 python sm_temperature.py
 python sm_structural_transition.py
 
+# Published Figs. 3, S8 and S15 from archived forces (run after sm_temperature.py)
+python verification/low_temperature/plot_force_figures.py
+
 # Current Supplementary Note 7 numerical comparisons
 python verification/low_temperature/review_checks.py self-stress
 python verification/revision_followup/lifting_checks.py
 ```
 
-Figures are written to `figures/` next to each script.
+The figure commands above write to `figures/` at the repository root. The archived-force plotter accepts `--output DIR`.
 
 ## Units
 

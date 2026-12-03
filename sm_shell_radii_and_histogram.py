@@ -1,5 +1,5 @@
 """
-Figure SM6: Shell radii at V_total min vs |Psi_0| max for closed-shell N at phi=2.
+Figure S5: Shell radii at V_total min vs |Psi_0| max for closed-shell N at phi=2.
 Vectorized Slater determinant using precomputed 1D HO wavefunctions.
 """
 import os
@@ -210,7 +210,7 @@ if __name__ == '__main__':
             sp = [(int(round(s[0])), float(s[1])) for s in sp_arr]
             all_data[N] = (sv, sp)
     else:
-        print(f"Fig SM6: N = {closed_shell_N}, phi = {PHI}")
+        print(f"Fig. S5: N = {closed_shell_N}, phi = {PHI}")
         print(f"Using {MAX_WORKERS} processes")
         t0 = time.time()
 

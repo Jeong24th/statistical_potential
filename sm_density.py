@@ -1,7 +1,7 @@
 """
-SM figure: |Psi_0|^2 conditional map only, in V_total contour style.
+Fig. S2: negative log conditional ground-state density, shifted to zero at its grid minimum.
 Same RdYlBu_r colormap with black dots at Pauli crystal positions.
-Usage: python fig_SM_density.py [N]
+Usage: python sm_density.py [N]
 """
 
 import os

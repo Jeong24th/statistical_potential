@@ -1,0 +1,31 @@
+name: G-I crossing on Linux
+
+on:
+  push:
+    paths:
+      - '.github/workflows/gi-crossing.yml'
+      - 'melting_analysis.py'
+      - 'verification/low_temperature/audit.py'
+      - 'verification/low_temperature/gi_crossing.py'
+      - 'verification/low_temperature/data/configurations.json'
+      - 'verification/low_temperature/requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crossing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r verification/low_temperature/requirements.txt
+      - name: Reproduce the G-I crossing from both archived branches
+        shell: bash
+        run: |
+          python verification/low_temperature/gi_crossing.py | tee "$RUNNER_TEMP/crossing.txt"
+          grep -Fx 'phi=0.735637, kBT/(hbar omega)=1.359367' "$RUNNER_TEMP/crossing.txt"

@@ -13,8 +13,16 @@ def branch_energy(start, phi, expected_central_count):
     result = minimize(functions['V_total_func'], start.ravel(),
                       args=(wp, sigma2, bp), jac=functions['grad_func'],
                       method='L-BFGS-B', options={'ftol': 1e-15, 'gtol': 1e-8, 'maxiter': 3000})
+    max_gradient = np.max(np.abs(result.jac))
+    if not (np.all(np.isfinite(result.x)) and np.isfinite(result.fun) and np.isfinite(max_gradient)):
+        raise RuntimeError(f'Non-finite branch relaxation at phi={phi}')
     if not result.success:
-        raise RuntimeError(result.message)
+        # At the numerical minimum the line search may exhaust its trial steps.
+        # Check stationarity before using that endpoint in the energy difference.
+        stalled = result.status == 2 and result.message.strip() in (
+            'ABNORMAL:', 'ABNORMAL_TERMINATION_IN_LNSRCH')
+        if not stalled or max_gradient > 1e-5:
+            raise RuntimeError(f'{result.message} at phi={phi}, max |gradient|={max_gradient:.3g}')
     radii = np.linalg.norm(result.x.reshape(-1, 2), axis=1)
     if np.count_nonzero(radii < 0.58) != expected_central_count:
         raise RuntimeError(f'Changed structural branch at phi={phi}')

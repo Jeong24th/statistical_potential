@@ -3,7 +3,7 @@ FIG — V_total contour + pairwise force lines
 Minimizes V_total(X) = (1/2) m omega_phi^2 X.X + V_stat(beta_phi, X)
 for N fermions in 2D harmonic oscillator.
 
-Usage: python generate_fig.py <beta> [<N>]
+Usage: python vtotal_minimize.py <beta> [<N>]
 Default: beta=1, N=6
 Units: hbar = m = omega = 1
 """

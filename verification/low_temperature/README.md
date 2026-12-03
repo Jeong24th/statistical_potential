@@ -1,7 +1,6 @@
 # Low-temperature precision audit and polynomial-limit checks
 
-Reproducibility package for the low-temperature numerical audit. No manuscript directory, external data download, TeX installation,
-or plotting package is needed.
+The numerical audit uses the archived data in this directory. To plot Figs. 3, S8 and S15 from these data, also install Matplotlib.
 
 ## Install and run
 
@@ -69,12 +68,31 @@ configuration. The audit retains both coordinate sets and all 35 case keys.
 The original Fig. 4 binary64 cache is preserved in `data/original/` for
 the search reconstruction. Run `python verification/low_temperature/gi_crossing.py`
 to relax both branches and locate their crossing between phi = 0.72 and 0.74.
+The crossing is phi = 0.735637, or kBT/(hbar omega) = 1.359367. A line search
+can stop at an already stationary point. In that case the script checks for finite
+coordinates, energy and gradient, a maximum absolute gradient component at most
+1e-5 in oscillator units, and the expected number of central particles.
 
 The original caches did **not** save coordinates. The supplied scan coordinates
 were reconstructed using the original deterministic multistart searches; they
 are not represented as the original unsaved figure coordinates. Comparing an
 old cache with a reconstructed/refined result includes coordinate changes.
 Comparing arithmetic precision at one supplied configuration does not.
+
+## Force figures from archived data
+
+From the repository root, run:
+
+```bash
+python verification/low_temperature/plot_force_figures.py
+```
+
+The script uses the stored coordinates and archived 80-digit pair forces rounded
+to binary64 for plotting. Fig. 3 and Fig. S15 use the refined phi = 2 configuration.
+Fig. S8 uses the four configurations at phi = 0.5, 1, 2 and 3, including the
+refined coordinates at 2 and 3. Its phi = 3 panel has 34 distinct attractive
+and 19 distinct repulsive dominant bonds. The PDFs are written under `figures/`
+at the repository root. Use `--output DIR` to choose another destination.
 
 ## Optional full search reconstruction
 

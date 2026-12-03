@@ -1,12 +1,12 @@
 """
-Combined main-text Fig.1 for N=6 at beta=2 (phi=2): 2x2 grid
+Combined main-text Fig. 2 for N=6 at beta=2 (phi=2): 2x2 grid
 
-  (a) one-body density rho(r)         (b) conditional |Psi_0|^2 map
+  (a) one-body density rho(r)         (b) shifted negative log conditional density
   (c) V_total minimum + pairwise      (d) dominant force per particle
       forces                              (strongest bond)
 
 All four panels share the same Pauli-crystal positions (V_total minimum).
-Output: fig_main_N6_combined.pdf (and .png) in the parent (manuscript) folder.
+Output: fig_main_N6_combined.pdf (and .png) in figures/ beside this script.
 """
 import os
 import numpy as np
@@ -184,7 +184,7 @@ for iy in range(gnD):
 neg_ln_P = -Pg
 neg_ln_P -= np.min(neg_ln_P)
 
-# ── V_total contour: vary one particle (consistent with current Fig.1) ──
+# ── V_total contour: vary one particle (Fig. 2(c)) ──
 print("Computing V_total contour ...", flush=True)
 gnV = 150
 xgV = np.linspace(-gr, gr, gnV); ygV = np.linspace(-gr, gr, gnV)
