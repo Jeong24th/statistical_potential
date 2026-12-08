@@ -53,7 +53,7 @@ Use `--group main`, `--group phase`, or `--group refined` for one subset, or
   values in this NPZ are rounded to binary64; use the decimal JSON for more digits.
 - Generated `reproduced_results.json` and `temperature_audit.csv`: the complete
   precision diagnostics and pass/fail reference comparisons. Group membership
-  maps each result to the SM condition-number, refinement, and Fig. 5 tables.
+  identifies the Fig. 4 search, independent Fig. 5 search and locally refined configurations used in Note 9. Table S4 lists the condition numbers and largest-force comparisons.
 
 The main group has 22 configurations: all 19 Fig. 4 temperatures, plus three
 temperatures unique to Fig. 5. The phase group has 13 independently searched
@@ -168,8 +168,7 @@ assembly have different rounding behavior; both diagnostics are recorded.
 These original N = 55 checks alone do not validate other particle numbers, the
 full interpolated boundary, a T -> 0 sign pattern, or the Monte Carlo ensemble.
 The additional finite-temperature cases and analytic limit are treated separately below.
-Original plotting scripts/caches remain historical inputs; this package does
-not silently replace their plotted numbers or regenerate manuscript figures.
+The original caches in `data/original/` are retained for search reconstruction. Use `plot_force_figures.py` to draw Figs. 3, S8 and S15 from the archived force data.
 
 ## Follow-up: self-stress, smaller closed shells, and the flat-kernel limit
 
@@ -227,8 +226,8 @@ shells are not universally repulsion-dominated at all temperatures. The limit
 depends on the geometry; no global-mode certificate or finite-temperature branch
 continuation is claimed, and the small N = 28 excess is not a shell theorem.
 
-At the refined N = 55 configurations, the minimum-norm squared fraction of the
-canonical norm is 3.96561e-13 at phi = 2 and 5.84094e-20 at phi = 3. The
+At the refined N = 55 configurations, the ratio of the squared minimum norm to the
+squared canonical norm is 3.96561e-13 at phi = 2 and 5.84094e-20 at phi = 3. The
 self-stress fraction is one minus this small number. The minimum-norm net force
 is obtained from the high-precision gradient, not from rounded large pair sums.
 Distance derivatives refer to the chosen potential extension; redundant

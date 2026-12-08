@@ -4,25 +4,25 @@ Reproducibility code for the accompanying statistical-potential manuscript. The 
 
 ## Main-text figures
 
-- `main_fig_N3_schematic.py` — geometric sign criterion for the canonical \(N=3\) force decomposition (Fig. 1).
-- `main_fig_N6_combined.py` — one-body density, negative log conditional density, effective-potential minimum, and dominant forces for \(N=6\) (Fig. 2).
-- `verification/low_temperature/plot_force_figures.py` — both panels of Fig. 3 from the archived refined \(N=55\), \(\varphi=2\) configuration and its 80-digit pair forces. The same command produces Figs. S8 and S15.
-- `melting_analysis.py` — two-panel \(N=55\) temperature scan with shared structural-regime shading (Fig. 4), complementary SI diagnostics, and the \(N=6\) comparison.
+- `main_fig_N3_schematic.py` — geometric sign criterion for the canonical $N=3$ force decomposition (Fig. 1).
+- `main_fig_N6_combined.py` — one-body density, negative log conditional density, effective-potential minimum, and dominant forces for $N=6$ (Fig. 2).
+- `verification/low_temperature/plot_force_figures.py` — both panels of Fig. 3 from the archived refined $N=55$, $\varphi=2$ configuration and its 80-digit pair forces. The same command produces Figs. S8 and S15.
+- `melting_analysis.py` — two-panel $N=55$ temperature scan with shared structural-regime shading (Fig. 4), complementary SI diagnostics, and the $N=6$ comparison.
 - `phase_diagram.py` — dominant-force sign at each of the 702 sampled configurations (Fig. 5). All 162 samples in the three coldest columns use extended-precision results. [Grid, coordinates, precision checks and plotting instructions](verification/figure5/README.md)
 
-`vtotal_minimize.py` and `strongest_bond.py` run independent binary64 minimizations for comparison. For Fig. 4 and supplementary Figs. S9 and S11, run `python melting_analysis.py 55`. The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, including the refined coordinates at φ = 2, 2.5 and 3. At φ = 0.70 these figures, S6, S12, S13 and S14 use the lower minimum found in the independent Fig. 5 search (V = 225.5349463). Fig. 5 already used this configuration. The three coldest Fig. 4 points and both Fig. 3 panels (φ = 2) use refined coordinates. [Low-temperature verification data and commands](verification/low_temperature/README.md)
+`vtotal_minimize.py` and `strongest_bond.py` run independent binary64 minimizations for comparison. Run `python melting_analysis.py 55` for Fig. 4, the right panel of Fig. S9 and Fig. S11. Run `python melting_analysis.py 6` for the left panel of Fig. S9 and the data plotted in Fig. S10. On a fresh checkout this command computes and caches the six-particle scan. In the supplement, the small radii in Fig. S10(b) are labeled as numerical residuals. The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, including the refined coordinates at φ = 2, 2.5 and 3. At φ = 0.70, the N = 55 results in Figs. 4, S6, S9 and S11–S14 use the lower minimum found in the independent Fig. 5 search (V = 225.5349463). Fig. 5 already used this configuration. The three coldest Fig. 4 points and both Fig. 3 panels (φ = 2) use refined coordinates. [Low-temperature verification data and commands](verification/low_temperature/README.md)
 
 ## Supplementary figures and diagnostics
 
-- `sm_1body.py` — one-body densities.
-- `sm_density.py` — negative log conditional ground-state densities, shifted to zero at each grid minimum (Fig. S2).
-- `sm_multiN.py` — force networks and strongest bonds across closed shells.
-- `sm_rmin_multiN.py` — innermost-shell radius across particle number.
+- `sm_1body.py` — one-body densities for both panels of Fig. S1.
+- `sm_density.py` — negative logarithm of the conditional ground-state density for both panels of Fig. S2.
+- `sm_multiN.py` — force networks and strongest bonds across closed shells (Figs. S3 and S4).
+- `sm_rmin_multiN.py` — innermost-shell radius across particle numbers (Fig. S14).
 - `sm_shell_radii_and_histogram.py` — shell-radius comparison (Fig. S5).
-- `sm_shell_radii_vs_temp.py` — shell radii versus temperature.
-- `sm_temperature.py` — temperature evolution of the \(N=6\) canonical forces (Fig. S7) and an independent binary64 strongest-bond search for \(N=55\).
-- `verification/low_temperature/plot_force_figures.py` — published \(N=55\) dominant bonds at four temperatures (Fig. S8) and distance-binned attractive and repulsive pairs at \(\varphi=2\) (Fig. S15).
-- `sm_structural_transition.py` — \(N=55\) structural order parameter and representative configurations (Figs. S12 and S13). The default reads the archived scan, and `--search` repeats the original multistart calculation with the additional Fig. 5 candidate at φ = 0.70.
+- `sm_shell_radii_vs_temp.py` — additional shell-radius diagnostics versus temperature.
+- `sm_temperature.py` — temperature evolution of the $N=6$ canonical forces (Fig. S7) and an independent binary64 strongest-bond search for $N=55$.
+- `verification/low_temperature/plot_force_figures.py` — published $N=55$ dominant bonds at four temperatures (Fig. S8) and distance-binned attractive and repulsive pairs at $\varphi=2$ (Fig. S15).
+- `sm_structural_transition.py` — $N=55$ structural order parameter and representative configurations (Figs. S12 and S13). The default reads the archived scan, and `--search` repeats the original multistart calculation with the additional Fig. 5 candidate at φ = 0.70.
 
 ## Ensemble Monte Carlo
 
@@ -31,7 +31,7 @@ Methods ("Ensemble Monte Carlo") and Supplementary Note 8: a validated
 Metropolis + replica-exchange sampler of the exact positive-weight dual, the raw chains
 for the N=55 production runs and the N=6 comparison, and the scripts generating the
 SI figures. The three long N=55 runs give a pooled crossover at
-\(k_{\rm B}T_\times/(\hbar\omega)=0.661\) (95% block-bootstrap interval 0.653–0.671).
+$k_{\rm B}T_\times/(\hbar\omega)=0.661$ (95% block-bootstrap interval 0.653–0.671).
 The radial marginals remain unimodal across the structural level crossings.
 The separate robustness runs have an unperturbed pooled crossover of 0.639
 (Table S3). See [ensemble runs](mc_ensemble/README.md) and
@@ -44,17 +44,17 @@ self-stresses and the count of free parameters; characterization by continuation
 across dimension; minimum-norm comparison and cluster separability; and the
 collinear limit and one-dimensional log-gas.
 
-At an affinely independent configuration in \(N-1\) dimensions, the pair distances
+At an affinely independent configuration in $N-1$ dimensions, the pair distances
 are locally independent and the signed central forces are the corresponding
 distance derivatives of the statistical potential. At finite positive
 temperature the Gaussian kernel matrix is positive definite for distinct
 positions. Those derivatives therefore have the same limit along every lift to
 a given planar configuration of distinct particles.
 
-- The retained N = 55 canonical/minimum-norm comparison (Table S2, Section 4) is reproduced by
+- The N = 55 canonical/minimum-norm comparison (Table S2, Section 4) is reproduced by
   `verification/low_temperature/review_checks.py self-stress`.
-- The N = 4 example in Fig. S16(c) (Section 3) is reproduced by
-  `verification/revision_followup/lifting_checks.py`.
+- The numerical lift check behind Fig. S16 (Section 3) is implemented in
+  `verification/revision_followup/lifting_checks.py`. The figure illustrates the four-particle geometry.
 
 See [verification/README.md](verification/README.md) for conventions and limitations.
 
@@ -84,7 +84,7 @@ comparison after optimal rotation, reflection and particle assignment), the N = 
 probability versus temperature (a parameter-free prediction for single-shot experiments),
 the robustness of the shot-by-shot bond statistics against position noise, temperature
 misassignment and a missed atom, evaluated on stored Monte Carlo configurations, and the
-dimensional-lifting checks of the canonical pair decomposition (the N = 4 example in Fig. S16(c)
+dimensional-lifting checks of the canonical pair decomposition (the N = 4 example in Fig. S16
 and additional N = 55 diagnostics). The stored robustness shots are available from the
 authors; the repository supplies their SHA-256 checksums, generation scripts and summary
 results, not those three shot files.
@@ -113,8 +113,10 @@ python phase_diagram.py
 
 # Supplementary controls and figures
 python melting_analysis.py 6
-python sm_1body.py
-python sm_density.py
+python sm_1body.py 6
+python sm_1body.py 55
+python sm_density.py 6
+python sm_density.py 55
 python sm_multiN.py
 python sm_rmin_multiN.py
 python sm_shell_radii_and_histogram.py
@@ -134,4 +136,4 @@ The figure commands above write to `figures/` at the repository root. The archiv
 
 ## Units
 
-All calculations use \(\hbar=m=\omega=1\). Length is measured in \(a_0=\sqrt{\hbar/(m\omega)}\), and the inverse-temperature parameter is \(\varphi=\beta\hbar\omega\).
+All calculations use $\hbar=m=\omega=1$. Length is measured in $a_0=\sqrt{\hbar/(m\omega)}$, and the inverse-temperature parameter is $\varphi=\beta\hbar\omega$.
