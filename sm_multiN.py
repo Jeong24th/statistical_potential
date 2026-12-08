@@ -125,8 +125,9 @@ for idx, N in enumerate(Ns):
     ax.set_xticks([]); ax.set_yticks([])
     ax.text(0.05,0.95,rf'$N={N}$',transform=ax.transAxes,fontsize=9,va='top',fontweight='bold')
 
-fig1.supxlabel(r'$x\,/\,a_0$', fontsize=11)
-fig1.supylabel(r'$y\,/\,a_0$', fontsize=11)
+# Keep the shared labels outside the grid; tight cropping includes the labels.
+fig1.supxlabel(r'$x\,/\,a_0$', y=-0.02, fontsize=11)
+fig1.supylabel(r'$y\,/\,a_0$', x=-0.01, fontsize=11)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
 os.makedirs(out, exist_ok=True)
 fig1.savefig(os.path.join(out, f'fig_SM_multiN_forces.pdf'), dpi=600, bbox_inches='tight')
@@ -172,8 +173,8 @@ for idx, N in enumerate(Ns):
         ax.text(0.95,0.05,rf'{n_att_b}a/{n_rep_b}r',transform=ax.transAxes,
                 fontsize=7,va='bottom',ha='right',color='#666666')
 
-fig2.supxlabel(r'$x\,/\,a_0$', fontsize=11)
-fig2.supylabel(r'$y\,/\,a_0$', fontsize=11)
+fig2.supxlabel(r'$x\,/\,a_0$', y=-0.02, fontsize=11)
+fig2.supylabel(r'$y\,/\,a_0$', x=-0.01, fontsize=11)
 fig2.savefig(os.path.join(out, f'fig_SM_multiN_strongest.pdf'), dpi=600, bbox_inches='tight')
 fig2.savefig(os.path.join(out, f'fig_SM_multiN_strongest.png'), dpi=300, bbox_inches='tight')
 print("Saved fig_SM_multiN_strongest")

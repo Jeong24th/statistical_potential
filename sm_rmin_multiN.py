@@ -153,7 +153,7 @@ ax.set_xlabel(r'$k_{\rm B}T\,/\,\hbar\omega$')
 ax.set_ylabel(r'$r_{\min}\,/\,a_0$')
 ax.set_ylim(bottom=0)
 ax.grid(True, alpha=0.2)
-ax.legend(fontsize=10, framealpha=0.9)
+ax.legend(loc='lower left', bbox_to_anchor=(0.56, 0.065), fontsize=10, framealpha=0.9)
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
 os.makedirs(out, exist_ok=True)

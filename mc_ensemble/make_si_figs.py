@@ -66,7 +66,7 @@ ax[0].set_xlabel(r"$k_{\rm B}T/\hbar\omega$")
 ax[0].set_ylabel(r"$P(\mathrm{strongest\ bond\ attractive})$")
 ax[0].set_xlim(0.3, 2.05)
 ax[0].legend(frameon=False, fontsize=9)
-ax[0].text(0.02, 0.93, "(a)", transform=ax[0].transAxes)
+ax[0].text(0.245, 0.93, "(a)", transform=ax[0].transAxes)
 
 ax[1].plot(T55, fatt55, "o-", color="#CC0000", ms=3.5, lw=1.2, label=r"$N=55$")
 ax[1].plot(T6, fatt6, "s-", color="#2255CC", ms=3.5, lw=1.2, label=r"$N=6$")

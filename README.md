@@ -1,6 +1,8 @@
 # Exact equilibrium configurational mapping of an ideal Fermi gas
 
-Reproducibility code for the accompanying statistical-potential manuscript. The mapping of equilibrium configurational statistics is exact for ideal fermions in any external potential when expressed through the exact one-particle thermal kernel. It preserves the equilibrium configurational distribution and partition function; it does not assert equivalence of classical trajectories and quantum time evolution. The calculations here use harmonic confinement, whose kernel is known in closed form and gives the canonical pair-force decomposition after the one-body trap factors are separated. A kernel approximation gives an approximate mapping.
+Reproducibility code for *Attractive statistical forces and Pauli crystal formation in trapped Fermi gases*. [arXiv:2605.12043](https://arxiv.org/abs/2605.12043)
+
+The mapping of equilibrium configurational statistics is exact for ideal fermions in any external potential when expressed through the exact one-particle thermal kernel. It preserves the equilibrium configurational distribution and partition function; it does not assert equivalence of classical trajectories and quantum time evolution. The calculations here use harmonic confinement, whose kernel is known in closed form and gives the canonical pair-force decomposition after the one-body trap factors are separated. A kernel approximation gives an approximate mapping.
 
 ## Main-text figures
 
