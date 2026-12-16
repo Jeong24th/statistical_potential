@@ -2,7 +2,7 @@
 
 This directory provides the calculations behind Supplementary Notes 3, 8 and 10 of *Attractive statistical forces and Pauli crystal formation in trapped Fermi gases*. Energies are in units of $\hbar\omega$ and distances in units of $a_0$.
 
-The reduced temperature $\tau=k_{\rm B}T/(\hbar\omega)$ is denoted by $\alpha$ in Ref. [26]. The result files use `t` in the shell search and triangle tables and `T` in the control and comparison CSVs.
+The reduced temperature $\tau=k_{\rm B}T/(\hbar\omega)$ is denoted by $\alpha$ in Ref. [26]. The files `shells/shell_minima.json` and `shells/pair_minima.json` store the inverse temperature $\varphi=1/\tau$ as a fraction in `phi`. The independent Ref. [26] search and `triangle/exact.csv` use `t` for $\tau$. The control and comparison CSVs use `T`.
 
 ## Reproduce the figures
 
@@ -19,7 +19,7 @@ Run the remaining commands from `calculations/`. Regenerating results overwrites
 
 ## Check the saved results
 
-Run `python -B check_results.py` for a read-only check with NumPy. It compares the analytic curve to the stored quadrature, the two shell searches to each other, and the comparison tables to the saved classifications. The commands below repeat the numerical work.
+Run `python -B check_results.py` for a read-only check with NumPy. It compares the analytic curve to the stored quadrature, the two shell searches to each other, and the comparison tables to the saved classifications. It also checks the plotting script hashes in the low-temperature audit manifest. The commands below repeat the numerical work.
 
 ## Locating each result
 

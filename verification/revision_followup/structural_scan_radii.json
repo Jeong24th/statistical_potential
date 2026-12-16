@@ -1,5 +1,5 @@
 {
-  "source": "Original Fig. S12 vector paths, converted from points to a0. The 54 archived rows have graphical precision. At phi=0.70 the plotting script evaluates both radii from phase_phi_0p7.",
+  "source": "Original Fig. S12 vector paths (now Fig. S13), converted from points to a0. The 54 archived rows have graphical precision. At phi=0.70 the plotting script evaluates both radii from phase_phi_0p7.",
   "source_pdf_sha256": "b6f28cecc9fed33dfaf1292a87098b733fe11fdeb5cabcb665660a05d708ab5e",
   "rows": [
     {

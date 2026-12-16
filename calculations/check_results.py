@@ -13,6 +13,14 @@ def load(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
+def check_plot_sources():
+    manifest = load("../verification/low_temperature/data/manifest.json")
+    for name, expected in manifest["updated_source_lf_sha256"].items():
+        source = (ROOT.parent / name).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(source).hexdigest() == expected, name
+    print("Note 9: current plotting sources match the low-temperature audit manifest.")
+
+
 def check_shells():
     for path in ("shells/shell_minima.json", "shells/pair_minima.json"):
         for case in load(path)["cases"]:
@@ -119,4 +127,5 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to run the checks.")
     check_shells()
     check_shots()
+    check_plot_sources()
     check_triangles()

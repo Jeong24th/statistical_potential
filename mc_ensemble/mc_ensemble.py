@@ -388,7 +388,7 @@ def validate(args):
         ess = len(seps) / tau           # autocorr_time returns tau = 1+2*sum(rho): ESS = n/tau
         ks_crit = 1.36 / np.sqrt(ess)   # ~95% band using ESS
         ok = ks < ks_crit
-        print(f"  T={T}: KS={ks:.4f}  (95% threshold ~{ks_crit:.4f}, ESS={ess:.0f})"
+        print(f"  T={T}: max grid CDF difference={ks:.4f}  (approximate 95% KS threshold ~{ks_crit:.4f}, ESS={ess:.0f})"
               f"  -> {'PASS' if ok else 'FAIL'}")
         # exact all-repulsive check for N=2
         fatt_mean = np.nanmean(obs[:, 3])

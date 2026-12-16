@@ -277,7 +277,7 @@ print(f"\n{'beta':>5s} {'T':>5s} {'F_total':>9s} {'F_att':>9s} {'F_rep':>9s} "
 print('-'*75)
 for r in results:
     ratio = r['F_att']/r['F_rep'] if r['F_rep'] > 0 else 0
-    print(f"{r['beta']:5.1f} {r['T']:5.2f} {r['F_total']:9.4f} {r['F_att']:9.4f} "
+    print(f"{r['beta']:5.2f} {r['T']:5.2f} {r['F_total']:9.4f} {r['F_att']:9.4f} "
           f"{r['F_rep']:9.4f} {r['F_max']:8.4f} {r['n_att']:5d} {r['n_rep']:5d} {ratio:11.4f}")
 
 # ═══════════════════════════════════════════════════════════════
@@ -286,11 +286,11 @@ for r in results:
 betas_arr = np.array([r['beta'] for r in results])
 T_arr = 1.0 / betas_arr
 
-# Table II temperatures (N=55 only)
-table_II_T = [2.0, 1.0, 1.0/1.5, 0.5, 1.0/3.0] if N > 10 else []
+# Temperature guides for the N=55 scan
+guide_temperatures = [2.0, 1.0, 1.0/1.5, 0.5, 1.0/3.0] if N > 10 else []
 
 def add_table_lines(ax):
-    for T in table_II_T:
+    for T in guide_temperatures:
         ax.axvline(T, color='grey', ls=':', lw=0.7, alpha=0.5, zorder=0)
 
 # Panel label helper
