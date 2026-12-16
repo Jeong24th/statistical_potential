@@ -8,7 +8,7 @@ Perturbations applied to every stored shot before classification:
 Observables: P_att(T) = probability that the strongest canonical bond of a shot is attractive,
 the mean attractive-bond fraction, the retention of the strongest-bond identity, and the
 temperature at which the pooled P_att crosses 1/2.
-Outputs: robustness.json, robustness.png
+The script writes robustness.json, robustness.png and robustness.pdf.
 """
 import json, glob
 from pathlib import Path
