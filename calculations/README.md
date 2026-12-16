@@ -1,6 +1,8 @@
 # Shell minima and single-shot probabilities
 
-This directory provides the calculations behind Supplementary Notes 3, 8 and 10 of *Attractive statistical forces and Pauli crystal formation in trapped Fermi gases*. We use $t=k_{\rm B}T/(\hbar\omega)$, energy unit $\hbar\omega$ and length unit $a_0$.
+This directory provides the calculations behind Supplementary Notes 3, 8 and 10 of *Attractive statistical forces and Pauli crystal formation in trapped Fermi gases*. Energies are in units of $\hbar\omega$ and distances in units of $a_0$.
+
+The reduced temperature $\tau=k_{\rm B}T/(\hbar\omega)$ is denoted by $\alpha$ in Ref. [26]. The result files use `t` in the shell search and triangle tables and `T` in the control and comparison CSVs.
 
 ## Reproduce the figures
 
@@ -25,12 +27,12 @@ Run `python -B check_results.py` for a read-only check with NumPy. It compares t
 |---|---|---|
 | Exact obtuse probabilities at $N=3$ | [Analytic values](triangle/exact.csv) | [Full determinant quadrature](triangle/quadrature.json) |
 | Shell populations at $N=15$ | [Collective](shells/shell_minima.json) and [pair-additive](shells/pair_minima.json) | [Starting configurations, stability and shell gaps](shells/README.md) |
-| Ref. [26], Eq. (8) and Fig. 4 | [Search](ref26_audit/analysis/search.json) and [scale and force tests](ref26_audit/analysis/shape_test.json) | Independent minima, relative forces and energy bounds |
+| Ref. [26], Eq. (8) and Fig. 4 | [Search](ref26_audit/analysis/search.json) and [scale and force tests](ref26_audit/analysis/shape_test.json) | Independent minima, force residuals, energy bounds and [additional temperatures](ref26_audit/analysis/additional_temperatures.json) |
 | Competing minima at $N=21$ | Third case in [shell minima](shells/shell_minima.json) | Potential difference and ratio of peak densities |
 | Independent positions at $N=55$ | [No added noise](comparison/difference.csv) and [imaging errors](comparison/difference_noise.csv) | [Sampling and high-precision tests](control/README.md) |
 | Imaging resolution and postselection | [Noise curves](imaging/imaging_noise.json) and [shot yield](comparison/statistics.json) | [Imaging protocol](imaging/README.md) and [precision audit](imaging/imaging_audit.json) |
 
-The columns of the two difference tables give $t$, the gas and independent probabilities, their difference (gas minus independent), and the limits of the simultaneous 95% bootstrap band. Each band covers one 25-point grid. At $t=1$, the differences before rounding are approximately $-0.18969$ and $-0.12988$. A single threshold for the independent model is poorly determined near the cold end.
+The columns of the two difference tables give $\tau$, the gas and independent probabilities, their difference (gas minus independent), and the limits of the simultaneous 95% bootstrap band. Each band covers one 25-point grid. At $\tau=1$, the differences before rounding are approximately $-0.18969$ and $-0.12988$. A single threshold for the independent model is poorly determined near the cold end.
 
 ## Checking Eq. (8) against Fig. 4 of Ref. [26]
 
@@ -40,13 +42,18 @@ We compare the pair model in [Ciftja and Batle, Eq. (8)](https://arxiv.org/abs/2
 python -B ref26_audit/check.py
 python -B ref26_audit/analysis/search.py
 python -B ref26_audit/analysis/shape_test.py
+python -B ref26_audit/analysis/additional_temperatures.py
 ~~~
 
 The first command uses only the Python standard library. It evaluates an explicit $5+10$ configuration and a conservative lower bound for shapes within 1% relative RMS displacement of the digitized markers. It uses a Gershgorin bound on the matrix eigenvalues. The full shape test computes the eigenvalues directly and gives a tighter bound.
 
-The second command runs a separate BFGS search with 480 starts per temperature. Compare its `search.json` minima at $t=1.5,2.0$ with the 1200-start L-BFGS-B results labelled `Eq8` in `shells/pair_minima.json`. Here $t$ equals the $\alpha$ of Ref. [26]. The third command reads the regenerated minima and four coordinate CSVs. In `shape_test.json`, `energy` is the energy after centering and optimizing the overall scale, `relative_force` is the residual force norm divided by the trap force norm, and `lower_010` is the 1% lower bound over all scales. The bound concerns the plotted shapes and their immediate neighborhoods. It does not establish a global minimum.
+The second command runs a separate BFGS search with 480 starts per temperature. Compare its `search.json` minima at $\tau=1.5,2.0$ with the 1200-start L-BFGS-B results labelled `Eq8` in `shells/pair_minima.json`. The third command reads the regenerated minima and four coordinate CSVs. In `shape_test.json`, `energy` is the energy after centering and optimizing the overall scale, `relative_force` is the residual force norm divided by the trap force norm, and `lower_010` is the 1% lower bound over all scales. The bound concerns the plotted shapes and their immediate neighborhoods. It does not establish a global minimum.
 
-The two sets of coordinates come from copies of the same figures. To repeat the optional extraction, save the [NSF PDF](https://par.nsf.gov/servlets/purl/10187371) and [arXiv PDF](https://arxiv.org/pdf/2109.03968) as `ref26_audit/sources/nsf_10187371.pdf` and `ref26_audit/sources/arxiv_2109.03968.pdf`. Compare their SHA-256 hashes with `ref26_audit/analysis/extraction.json`. Run `python -B ref26_audit/analysis/extract_fig4.py` with PyMuPDF 1.28.0 and NumPy before the three commands above. This regenerates the marker centers for Figs. 4 and 5 from page 6.
+The fourth command adds 480 BFGS starts at $\tau=0.5$ and reads the existing search at $\tau=3.0$. At $\tau=0.5$ the lowest $1+5+9$ solution found lies $0.060806$ above $5+10$. At $\tau=3.0$ the plotted and lowest shell populations agree. The energy after optimizing the plotted scale is $19.934631$, compared with $19.783301$ for the lowest solution found.
+
+In `additional_temperatures.json` the `figure4` rows compare the mean squared radii about the centroid at $\tau=1.5,2.0,3.0$. The two copies of the plot give ratios $1:1.3333:2.0000$ on their common axes. The Eq. (8) minima give $2.360$, $2.228$ and $1.973$ in units of $a_0^2$. The field `relative_log` is the residual force norm divided by the trap force norm for the logarithmic model at its own optimal scale. A small value tests force balance only. It establishes neither stability nor the origin of the plotted configurations.
+
+The two sets of coordinates come from copies of the same figures. To repeat the optional extraction, save the [NSF PDF](https://par.nsf.gov/servlets/purl/10187371) and [arXiv PDF](https://arxiv.org/pdf/2109.03968) as `ref26_audit/sources/nsf_10187371.pdf` and `ref26_audit/sources/arxiv_2109.03968.pdf`. Compare their SHA-256 hashes with `ref26_audit/analysis/extraction.json`. Run `python -B ref26_audit/analysis/extract_fig4.py` with PyMuPDF 1.28.0 and NumPy before the four commands above. This regenerates the marker centers for Figs. 4 and 5 from page 6.
 
 ## Exact triangle probability and Fig. S23
 
@@ -57,7 +64,7 @@ python -B triangle/quadrature.py
 python -B triangle/triangle_exact.py --out figures --csv triangle/exact.csv
 ~~~
 
-The first command integrates the distribution of the Jacobi shape ratio for ten temperatures using the angular average of the full determinant. The second evaluates Eqs. (S32) and (S33) directly and draws Fig. S23. The column t is the reduced temperature, and localization widths are in units of the oscillator length. Neither command needs Monte Carlo data.
+The first command integrates the distribution of the Jacobi shape ratio for ten temperatures using the angular average of the full determinant. The second evaluates Eqs. (S32) and (S33) directly and draws Fig. S23. The column `t` is the reduced temperature, and localization widths are in units of the oscillator length. Neither command needs Monte Carlo data.
 
 ## Check the comparison of correlated and independent positions
 

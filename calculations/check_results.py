@@ -37,7 +37,36 @@ def check_shells():
             row = next(r for r in shapes[source] if r["t"] == t and r["N"] == 15)
             assert abs(row["energy"] - row["gap_to_best"] - repeat["lowest"]) < 1e-10
             assert row["lower_010"] > float(repeat["explicit_energy"])
-    print("Note 3: projected stability, independent shell searches and shape bounds agree.")
+    extra = load("ref26_audit/analysis/additional_temperatures.json")
+    half = extra["eq8_search"]
+    assert half["t"] == 0.5 and half["starts"] == sum(g["count"] for g in half["groups"].values()) == 480
+    lo, hi = [half["groups"][k]["minimum"] for k in ("5+10", "1+5+9")]
+    assert lo["E"] == half["lowest"] and round(lo["E"], 6) == 33.304209
+    assert min(lo["lam_min"], hi["lam_min"]) > 0 and max(lo["gradient_inf"], hi["gradient_inf"]) < 1e-10
+    gap = hi["E"] - lo["E"]
+    assert abs(gap - half["gap_1_5_9_minus_5_10"]) < 1e-10 and round(gap, 6) == 0.060806
+    rows = extra["figure4"]
+    assert [x["t"] for x in rows] == [1.5, 2.0, 3.0]
+    assert [round(x["eq8_mean_r2"], 3) for x in rows] == [2.360, 2.228, 1.973]
+    for row in rows:
+        result = next(item for item in searches if item["t"] == row["t"])
+        assert result["starts"] == 480 and abs(result["lowest"] - row["eq8_energy"]) < 1e-10
+        xy = np.array(result["groups"]["5+10"]["minimum"]["xy"])
+        assert abs(np.mean(np.sum((xy-xy.mean(axis=0))**2, axis=1)) - row["eq8_mean_r2"]) < 1e-10
+    for source in ("nsf", "arxiv"):
+        for row in rows:
+            data = row[source]
+            ratio = data["mean_r2"] / rows[0][source]["mean_r2"]
+            assert abs(ratio - data["ratio_to_t1_5"]) < 1e-10
+            assert round(ratio, 4) == round(row["t"]/1.5, 4)
+            assert data["relative_log"] < 3e-4
+            shape = next(x for x in shapes[source] if x["N"] == 15 and x["t"] == row["t"])
+            for key in ("relative_force", "relative_log", "energy"):
+                assert abs(data[key] - shape[key]) < 1e-10
+        assert round(rows[-1]["eq8_energy"], 6) == 19.783301
+        assert round(rows[-1][source]["energy"], 6) == 19.934631
+        assert round(rows[-1][source]["relative_log"], 6) == 0.000046
+    print("Note 3: projected stability, independent shell searches, additional temperatures, radii and shape bounds agree.")
 
 
 def check_shots():

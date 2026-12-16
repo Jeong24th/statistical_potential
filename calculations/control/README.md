@@ -15,11 +15,11 @@ python -B audit.py
 
 The first step writes two intermediate CSV files ending in `_raw.csv` and small arrays named `check_*.npz`. The second step uses those files to replace the flagged classifications in the final counts. On different systems a change of LAPACK implementation can alter the set of flagged shots. The final probabilities are in `control.csv` and `control_noise.csv`. The diagnostics are in `validation.json` and `audit.json`.
 
-The `T` column gives $t=k_{\rm B}T/(\hbar\omega)$. Lengths are in units of $a_0$. The column `attractive` counts shots with an attractive strongest canonical pair force and `P_att` divides this count by `shots`. In both files the radial moments and integration diagnostics describe the underlying positions before adding noise. The `delta` column gives the net correction to the attractive count in the high-precision pass. The `changed` and `changed_indices` fields give the total number of changed classifications and their zero-based shot indices.
+The `T` column gives $\tau=k_{\rm B}T/(\hbar\omega)$. Lengths are in units of $a_0$. The column `attractive` counts shots with an attractive strongest canonical pair force and `P_att` divides this count by `shots`. In both files the radial moments and integration diagnostics describe the underlying positions before adding noise. The `delta` column gives the net correction to the attractive count in the high-precision pass. The `changed` and `changed_indices` fields give the total number of changed classifications and their zero-based shot indices.
 
 ## Sampling the marginal
 
-Write $s_i=n_x+n_y$ for orbital $i$ and $w_i=\exp[(9.5-s_i)/t]$. The common energy shift cancels at fixed $N$ and keeps the coefficients in range. With $E_k=[z^k]\prod_i(1+zw_i)$ and $E_k^{(-i)}$ defined by omitting orbital $i$, its occupation is
+Write $s_i=n_x+n_y$ for orbital $i$ and $w_i=\exp[(9.5-s_i)/\tau]$. The common energy shift cancels at fixed $N$ and keeps the coefficients in range. With $E_k=[z^k]\prod_i(1+zw_i)$ and $E_k^{(-i)}$ defined by omitting orbital $i$, its occupation is
 
 $$
 f_i=\frac{w_i E_{N-1}^{(-i)}}{E_N}.
@@ -28,18 +28,18 @@ $$
 All orbitals within a shell have the same occupation. Forward and backward coefficient recurrences use only nonnegative terms. We include all shells through $s=100$. The probability that any omitted orbital is occupied is bounded by
 
 $$
-\frac{E_{N-1}}{E_N}\sum_{s>100}(s+1)\exp[(9.5-s)/t],
+\frac{E_{N-1}}{E_N}\sum_{s>100}(s+1)\exp[(9.5-s)/\tau],
 $$
 
 where the ratio is evaluated on the retained states. Indeed, the expected number in the tail bounds this probability. The full-space occupation of each omitted orbital is at most its weight times the full ratio. The ratio cannot increase as orbitals are added, since the elementary symmetric coefficients satisfy $E_{N-1}^2\ge E_{N-2}E_N$. This bound stays below $2.53\times10^{-18}$ at all 25 temperatures.
 
-The normalized one-particle density is $p_t(x,y)=N^{-1}\sum_i f_i|\psi_{n_x}(x)\psi_{n_y}(y)|^2$ with normalized oscillator functions. Evaluating at $(r,0)$ exploits rotational invariance. Cumulative Simpson quadrature of $2\pi r p_t(r,0)$ on $0\le r\le20$ with spacing 0.0002 gives the radial distribution. We invert its piecewise linear interpolation and draw a uniform angle. The stream for temperature index $j=0,\ldots,24$ uses PCG64 with NumPy SeedSequence entropy `[10550023, j]`. The noise stream uses `[10550023, j, 1]`.
+The normalized one-particle density is $p_\tau(x,y)=N^{-1}\sum_i f_i|\psi_{n_x}(x)\psi_{n_y}(y)|^2$ with normalized oscillator functions. Evaluating at $(r,0)$ exploits rotational invariance. Cumulative Simpson quadrature of $2\pi r p_\tau(r,0)$ on $0\le r\le20$ with spacing 0.0002 gives the radial distribution. We invert its piecewise linear interpolation and draw a uniform angle. The stream for temperature index $j=0,\ldots,24$ uses PCG64 with NumPy SeedSequence entropy `[10550023, j]`. The noise stream uses `[10550023, j, 1]`.
 
 Increasing the shell cutoff to 120, extending the grid to 22 and halving its spacing changes the interpolated radial CDF by less than $1.54\times10^{-9}$ at the grid points. The original normalization error is below $3.3\times10^{-14}$. The integrated mean squared radius agrees with $N^{-1}\sum_i(s_i+1)f_i$ to within $6.2\times10^{-13}$. The empirical mean at each temperature is within 2.15 standard errors of that expectation.
 
 ## Classifier and numerical checks
 
-The same canonical classifier is used for all positions. For $i<j$, form $q_{ij}=r_{ij} K_{ij}(K^{-1})_{ij}$ with $K_{ij}=\exp[-r_{ij}^2/(2\sinh(1/t))]$. Let $A=\max q_{ij}$ and $R=-\min q_{ij}$. The strongest pair is attractive if $A>R$. The relative gap is $(A-R)/\max(A,R)$.
+The same canonical classifier is used for all positions. For $i<j$, form $q_{ij}=r_{ij} K_{ij}(K^{-1})_{ij}$ with $K_{ij}=\exp[-r_{ij}^2/(2\sinh(1/\tau))]$. Let $A=\max q_{ij}$ and $R=-\min q_{ij}$. The strongest pair is attractive if $A>R$. The relative gap is $(A-R)/\max(A,R)$.
 
 For each temperature and noise condition we reclassify the following shots using a Cholesky factorization with 210 fractional bits, including high-precision construction of the kernel from the sampled coordinates.
 

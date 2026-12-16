@@ -9,7 +9,7 @@ degenerate minimum, its orientation, or the number of converged starts.
 ## Objective functions
 
 Use oscillator units of length $a_0$ and energy $\hbar\omega$, and set
-$t=k_{\rm B}T/(\hbar\omega)=1/\varphi$. All cases use
+$\tau=k_{\rm B}T/(\hbar\omega)=1/\varphi$. All cases use
 
 $$
 U=\tfrac12 w^2\sum_i |x_i|^2-b^{-1}\log D,\qquad
@@ -58,7 +58,7 @@ convergence and carry no thermal probability interpretation.
 
 ## Collective potential
 
-| $N$ | $t$ | Occupation | $U$ | Hits | Smallest curvature excluding rotation | Largest gap within shells | Smallest gap between shells |
+| $N$ | $\tau$ | Occupation | $U$ | Hits | Smallest curvature excluding rotation | Largest gap within shells | Smallest gap between shells |
 |---:|---:|---|---:|---:|---:|---:|---:|
 | 15 | 1.5 | 1+5+9 | 24.37251934 | 901 | 0.356253 | 0.12908 | 0.74157 |
 | 15 | 2.0 | 1+5+9 | 22.50451119 | 851 | 0.261572 | 0.17313 | 0.54474 |
@@ -72,7 +72,7 @@ Integrated probabilities of the two basins would require additional information.
 
 ## Pair-additive checks for 15 particles
 
-| Model | $t$ | Lowest occupation | $U$ | Hits | $U_{1+5+9}-U_{5+10}$ |
+| Model | $\tau$ | Lowest occupation | $U$ | Hits | $U_{1+5+9}-U_{5+10}$ |
 |---|---:|---|---:|---:|---:|
 | `Eq8` | 1.5 | 5+10 | 26.44995843 | 570 | 0.043281 |
 | `Eq8` | 2.0 | 5+10 | 23.76130838 | 718 | 0.059676 |
