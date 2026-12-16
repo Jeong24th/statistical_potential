@@ -42,30 +42,41 @@ def shells(folder):
     plt.close(fig)
 
 def controls(folder):
-    t,p,q,d,lo,hi=np.loadtxt(HERE/"difference.csv",delimiter=",",skiprows=1).T
-    tn,pn,qn,dn,ln,hn=np.loadtxt(HERE/"difference_noise.csv",delimiter=",",skiprows=1).T
-    assert np.all(t==tn)
-    fig,(a,b)=plt.subplots(1,2,figsize=(7.55,2.94))
-    fig.subplots_adjust(left=.08,right=.985,top=.89,bottom=.18,wspace=.32)
-    for ax in (a,b):
-        ax.set(xlim=(.37,2.04),xticks=np.arange(.4,2.01,.4),xlabel=r"$k_{\rm B}T/\hbar\omega$")
-        ax.tick_params(length=3,width=.65,pad=3)
+    # (a) retains the long-run estimate. Both conditions in (b,c) use short runs.
+    a_data = np.genfromtxt(HERE/"difference.csv", delimiter=",", names=True)
+    paired = np.genfromtxt(HERE/"paired.csv", delimiter=",", names=True)
+    t = paired["T"]
+    np.testing.assert_array_equal(a_data["T"], t)
+    fig, axes = plt.subplots(1, 3, figsize=(8.70, 2.91))
+    fig.subplots_adjust(left=.070, right=.987, top=.862, bottom=.195, wspace=.42)
+    for ax, title in zip(axes, ("(a)  Bond probability", "(b)  Gas minus control",
+                                "(c)  Effect of imaging noise")):
+        ax.set(xlim=(.355, 2.045), xticks=np.arange(.4, 2.01, .4),
+               xlabel=r"$\tau = k_{\rm B}T/(\hbar\omega)$")
+        ax.set_title(title, loc="left", pad=7, fontsize=10.2, fontweight="semibold")
+        ax.tick_params(length=3, width=.65, pad=2, labelsize=8.9)
         ax.xaxis.set_major_formatter(FormatStrFormatter("%.1f"))
-        ax.grid(axis="y",color="#dce4e8",lw=.5,zorder=0)
-    a.set(ylim=(-.009,.655),yticks=np.arange(0,.61,.1),ylabel=r"$P_{\rm att}$")
-    a.set_title("(a)  Attractive strongest bond",loc="left",fontweight="semibold",fontsize=9.8)
-    a.axhline(.5,color="#525b61",ls=":",lw=1)
-    for y,col,m,lab in [(p,blue,"o","Fermi gas"),(q,red,"s","Independent draws")]:
-        a.plot(t,y,color=col,marker=m,ms=3.6,lw=1.3,label=lab,mec="white",mew=.35)
-    a.legend(loc="upper right",bbox_to_anchor=(1.04,1.02),fontsize=8.5,handlelength=1.5,handletextpad=.45)
-    b.set(ylim=(-.245,.13),yticks=[-.2,-.1,0,.1],ylabel=r"$P_{\rm F}-P_{\rm ind}$")
-    b.set_title("(b)  Difference at fixed temperature",loc="left",fontweight="semibold",fontsize=9.8)
-    b.axhline(0,color="#525b61",ls=":",lw=1)
-    for y,l,h,col,m,lab in [(d,lo,hi,blue,"o","No added noise"),(dn,ln,hn,teal,"^",r"$\sigma=0.15\,a_0$")]:
-        b.fill_between(t,l,h,color=col,alpha=.17,lw=0)
-        b.plot(t,y,color=col,lw=1.25,marker=m,ms=3.6,mec="white",mew=.3,label=lab)
-    b.legend(loc="upper right",fontsize=8.5,handlelength=1.5,handletextpad=.45)
-    fig.savefig(folder/"fig_SM_independent.pdf",bbox_inches="tight",pad_inches=.05)
+        ax.grid(axis="y", color="#dce4e8", lw=.55)
+        ax.set_axisbelow(True)
+    a,b,c = axes
+    a.set(ylim=(-.014,.682), yticks=np.arange(0,.61,.1), ylabel=r"$P_{\rm att}$")
+    a.axhline(.5, color="#525b61", ls=":", lw=1)
+    line = dict(ms=3.9, lw=1.25, mec="white", mew=.36)
+    for key,col,m,lab in [("P_F",blue,"o","Fermi gas"),("P_ind",red,"s","Independent")]:
+        a.plot(t, a_data[key], color=col, marker=m, label=lab, **line)
+    b.set(ylim=(-.25,.16), yticks=[-.2,-.1,0,.1], ylabel=r"$\Delta_{\sigma}$")
+    c.set(ylim=(-.108,.108), yticks=[-.1,-.05,0,.05,.1], ylabel=r"$\Delta_{\sigma}-\Delta_0$")
+    for ax in (b,c):
+        ax.axhline(0, color="#485967", ls="--", lw=.9)
+    for ax, key, col, m, lab in [(b, "D0", blue, "o", r"$\sigma=0$"),
+                                 (b, "D015", teal, "^", r"$\sigma=0.15\,a_0$"),
+                                 (c, "change", "#774580", "o", None)]:
+        ax.fill_between(t, paired[key+"_lo"], paired[key+"_hi"], color=col, alpha=.17, lw=0)
+        ax.plot(t, paired[key], color=col, marker=m, label=lab, **line)
+    for ax in (a,b):
+        ax.legend(loc="upper right", bbox_to_anchor=(1.045,1.05), fontsize=8.8,
+                  handlelength=1.25, handletextpad=.35, labelspacing=.3)
+    fig.savefig(folder/"fig_SM_independent.pdf", bbox_inches="tight", pad_inches=.045)
     plt.close(fig)
 
 if __name__=="__main__":

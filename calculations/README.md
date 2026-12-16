@@ -29,10 +29,10 @@ Run `python -B check_results.py` for a read-only check with NumPy. It compares t
 | Shell populations at $N=15$ | [Collective](shells/shell_minima.json) and [pair-additive](shells/pair_minima.json) | [Starting configurations, stability and shell gaps](shells/README.md) |
 | Ref. [26], Eq. (8) and Fig. 4 | [Search](ref26_audit/analysis/search.json) and [scale and force tests](ref26_audit/analysis/shape_test.json) | Independent minima, force residuals, energy bounds and [additional temperatures](ref26_audit/analysis/additional_temperatures.json) |
 | Competing minima at $N=21$ | Third case in [shell minima](shells/shell_minima.json) | Potential difference and ratio of peak densities |
-| Independent positions at $N=55$ | [No added noise](comparison/difference.csv) and [imaging errors](comparison/difference_noise.csv) | [Sampling and high-precision tests](control/README.md) |
+| Independent positions at $N=55$ | [Long runs](comparison/difference.csv) and [paired imaging analysis](comparison/paired.csv) | [Sampling and high-precision tests](control/README.md) |
 | Imaging resolution and postselection | [Noise curves](imaging/imaging_noise.json) and [shot yield](comparison/statistics.json) | [Imaging protocol](imaging/README.md) and [precision audit](imaging/imaging_audit.json) |
 
-The columns of the two difference tables give $\tau$, the gas and independent probabilities, their difference (gas minus independent), and the limits of the simultaneous 95% bootstrap band. Each band covers one 25-point grid. At $\tau=1$, the differences before rounding are approximately $-0.18969$ and $-0.12988$. A single threshold for the independent model is poorly determined near the cold end.
+The columns for temperature use $\tau=k_{\rm B}T/(\hbar\omega)$. The [paired comparison](comparison/paired.csv) measures the effect of imaging noise using the same configurations in both conditions.
 
 ## Checking Eq. (8) against Fig. 4 of Ref. [26]
 
@@ -64,7 +64,7 @@ python -B triangle/quadrature.py
 python -B triangle/triangle_exact.py --out figures --csv triangle/exact.csv
 ~~~
 
-The first command integrates the distribution of the Jacobi shape ratio for ten temperatures using the angular average of the full determinant. The second evaluates Eqs. (S32) and (S33) directly and draws Fig. S23. The column `t` is the reduced temperature, and localization widths are in units of the oscillator length. Neither command needs Monte Carlo data.
+The first command integrates the distribution of the Jacobi shape ratio for ten temperatures using the angular average of the full determinant. The second uses $q=e^{-\varphi}=e^{-1/\tau}=e^{-\hbar\omega/(k_{\rm B}T)}$, evaluates Eqs. (S32) and (S33) directly and draws Fig. S23. The column `t` is the reduced temperature, and localization widths are in units of the oscillator length. Neither command needs Monte Carlo data.
 
 ## Check the comparison of correlated and independent positions
 
@@ -72,14 +72,27 @@ To recompute the tables and simultaneous bands from the archived signs and indep
 
 ~~~text
 python -B comparison/compare.py
+python -B comparison/paired.py
 python -B comparison/plot.py --out figures
 ~~~
 
-These two commands use the included counts and sign arrays. They reproduce the numerical comparison and generate Figs. S7 and S21. The sign bootstrap draws circular blocks within each run, with the same time indices at all temperatures. Independent counts are resampled from their empirical binomial distributions. Each band uses the 95th percentile of the maximum absolute centered deviation in 10,000 replicates. The code tests block lengths of 10, 20 and 50 stored shots and reports 20 in the paper. The noisy gas curve uses shot averages over 16 noise draws, so the stored gas sample size is 1800 per temperature.
+Use the long runs to estimate the difference between ensembles without added noise. To isolate the effect of noise, use the paired short runs in panels (b) and (c).
+
+### Paired analysis for Fig. S21
+
+* **Panel (a).** [Long-run probabilities](comparison/difference.csv) use 9,000 gas shots and 20,000 independent controls per temperature. At $\tau=1$, the gas minus control difference before rounding is $-0.18969$.
+* **Panel (b).** [Paired estimates](comparison/paired.csv) use the same 1,800 short-run gas configurations and the same 20,000 control configurations before and after adding independent Gaussian coordinate errors of width $0.15a_0$. The `F0`, `F015`, `ind0` and `ind015` columns give the two probabilities at both widths. `D0` and `D015` are $\Delta_\sigma=P_{\rm F}-P_{\rm ind}$ without and with noise.
+* **Panel (c).** `change` gives $\Delta_\sigma-\Delta_0$ with its own 95% simultaneous band over the 25 temperatures. Each `*_lo` and `*_hi` pair bounds its own curve. At $\tau=1$, the matched difference moves from $-0.18558$ to $-0.12988$, a change of $+0.05570$ with band $[0.01981,0.09160]$. At $\tau=0.67$ it moves from $+0.02659$ to $+0.01219$, a change of $-0.01441$ with band $[-0.05030,0.02149]$. The sign of the change is unresolved there.
+
+The [gas classifications](imaging/imaging_signs.npz) pair each `base` indicator with the mean of 16 `noise015` indicators for that shot. The [control counts](comparison/control_pairs.csv) record the two outcomes on each control configuration with one noise draw. In `n01`, for example, the original strongest bond was repulsive and the perturbed one attractive. Both marginal totals must match the high-precision corrected control CSVs. The four joint counts retain the pairing needed to resample both outcomes together.
+
+In each of 10,000 replicates we draw circular blocks within each gas run using the same time indices across temperatures and noise conditions. At each temperature we independently draw 20,000 control pairs from the four empirical frequencies using a multinomial distribution. We form the change inside each replicate. For each of the three curves we take the 95th percentile of the maximum absolute centered deviation across the temperature grid. [Block-length checks](comparison/paired_statistics.json) use 20 shots for the figure and repeat with 10 and 50. All three choices give a half-width of 0.036 for the change to three decimals and exclude zero at the same seven temperatures.
+
+The [separate noisy estimate](comparison/difference_noise.csv) from `compare.py` has the same noisy point estimates. Its marginal bootstrap uses a separate random stream, so the band endpoints can differ slightly. Fig. S21(b,c) uses `paired.csv` exclusively. The gas-only sensitivity in Table S3 compares the short runs with their own baseline. None of these bands accounts for experimental calibration uncertainty.
 
 ## Repeat the searches and control calculations
 
-The shell searches and independent controls use the seeds recorded in the scripts. The long gas runs are already in [mc_ensemble/out](../mc_ensemble/out/). The last comparison command checks the original SHA-256 sums and extracts their strongest-bond signs. To preserve the exact bytes of the archived results, run the commands in a separate checkout.
+The shell searches and independent controls use the seeds recorded in the scripts. The long gas runs are already in [mc_ensemble/out](../mc_ensemble/out/). The command with the long-run path checks the original SHA-256 sums and extracts their strongest-bond signs. To preserve the exact bytes of the archived results, run the commands in a separate checkout.
 
 ~~~bash
 python -B shells/shell_minima.py
@@ -89,14 +102,15 @@ python -B control/validate.py
 python -B control/audit.py
 python -B comparison/check_density.py
 python -B comparison/compare.py --long-runs ../mc_ensemble/out
+python -B comparison/paired.py --rebuild-controls --workers 3
 python -B comparison/plot.py --out figures
 ~~~
+
+The `--rebuild-controls` option regenerates all paired counts from the original seeds and recomputes the screened classifications at high precision. Running `python -B comparison/paired.py` alone uses the saved counts and sign arrays.
 
 The long runs contain 3000 saved observations at each temperature in each of three chains. The fifth column of the archived observations records the strongest canonical bond sign. Each short run contains 600 coordinate sets per temperature. Input hashes are recorded in [long_run_inputs.json](comparison/long_run_inputs.json) and [imaging_noise.json](imaging/imaging_noise.json).
 
 The independent CDF check uses a 520-digit canonical partition-function recursion with the oscillator heat kernel. It compares the radial cumulative probability at 32 radii for each temperature with the oscillator-state calculation. The largest absolute discrepancy was below $4.1\times 10^{-14}$ at those nodes. This check is separate from the grid refinement test in control/validation.json.
-
-The noisy and noiseless curves use different gas runs. For imaging sensitivity compare the short runs against their own baseline in Table S3. Repeated noise draws reduce simulation error conditional on a gas shot. They do not increase the number of independent gas configurations.
 
 For detection efficiency $\eta$, the complete-shot probability is $\eta^{55}$ under independent losses and fixed initial atom number, with no false detections. At $\eta=0.95$ the mean loss is 2.75 atoms and the expected yield is 59.54 complete images per 1000 successful preparations. The field `shots_per_1000` in [statistics.json](comparison/statistics.json) gives the inverse planning calculation, about 16,796 preparations for 1000 complete images.
 
@@ -108,6 +122,7 @@ The [archived sign arrays](imaging/imaging_signs.npz) suffice for the noisy prob
 python -B imaging/imaging_noise.py
 python -B imaging/audit_imaging.py --workers 2
 python -B comparison/compare.py
+python -B comparison/paired.py
 ~~~
 
 The [imaging protocol](imaging/README.md) describes the noise draws, the short-run baseline, and the saved arrays. The 16 noise draws for each image remain together during resampling.

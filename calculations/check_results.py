@@ -109,6 +109,47 @@ def check_shots():
     print("Note 8: input hashes, probabilities and band endpoints agree at all 25 temperatures.")
 
 
+def check_paired():
+    from comparison import paired
+
+    with np.load(ROOT/"imaging/imaging_signs.npz") as data:
+        t = data["temps"]
+        gas = np.stack([data["base"], data["noise015"].mean(axis=0)], axis=-1)
+    raw = np.genfromtxt(ROOT/"comparison/control_pairs.csv", delimiter=",", names=True,
+                        dtype=None, encoding="utf8")
+    np.testing.assert_array_equal(t, raw["T"])
+    pairs = np.column_stack([raw[key] for key in ("n00", "n01", "n10", "n11")])
+    paired.validate_pairs(t, pairs)
+    # Marginal counts alone do not determine the paired variance.
+    assert hashlib.sha256(pairs.astype("<i8").tobytes()).hexdigest() == (
+        "4ef09cb7f925fc57330d472e9530e52b53d60bbe58fd4c908b9bbdd99c82359d")
+    table = np.genfromtxt(ROOT/"comparison/paired.csv", delimiter=",", names=True)
+    np.testing.assert_array_equal(t, table["T"])
+    ctrl = np.column_stack([pairs[:, 2]+pairs[:, 3], pairs[:, 1]+pairs[:, 3]]) / 20000
+    diff = gas.mean(axis=(1, 2))-ctrl
+    change = (gas[:, :, :, 1]-gas[:, :, :, 0]).mean(axis=(1, 2))-(pairs[:, 1]-pairs[:, 2])/20000
+    estimates = np.column_stack([diff, change])
+    for k, name in enumerate(("F0","F015","ind0","ind015")):
+        source = gas.mean(axis=(1, 2)) if k < 2 else ctrl
+        np.testing.assert_allclose(table[name], source[:, k % 2], rtol=0, atol=1e-12)
+    stats = load("comparison/paired_statistics.json")
+    assert (stats["seed"],stats["stream"],stats["replicates"],stats["primary_block"]) == (8716001,2,10000,20)
+    for block in (20,10,50):
+        widths = paired.bootstrap(gas, pairs, estimates, block)
+        for i, key in enumerate(("D0","D015","change")):
+            y = estimates[:, i]
+            saved = stats["blocks"][str(block)][key]
+            assert abs(saved["halfwidth"]-widths[i]) < 1e-12
+            outside = t[np.abs(y)>widths[i]].tolist()
+            assert saved["temperatures_excluding_zero"] == outside and saved["excludes_zero"] == len(outside)
+            if key == "change":
+                assert outside == [0.44,0.52,0.55,0.62,0.9,1.0,1.15]
+            if block == 20:
+                for suffix, factor in (("",0),("_lo",-1),("_hi",1)):
+                    np.testing.assert_allclose(table[key+suffix], y+factor*widths[i], rtol=0, atol=1e-12)
+    print("Note 8: all paired control cells, gas changes and simultaneous bands agree.")
+
+
 def check_triangles():
     with (ROOT / "triangle/exact.csv").open(newline="") as stream:
         values = {float(r["t"]): float(r["P_obtuse"]) for r in csv.DictReader(stream)}
@@ -127,5 +168,6 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to run the checks.")
     check_shells()
     check_shots()
+    check_paired()
     check_plot_sources()
     check_triangles()

@@ -3,7 +3,7 @@
 Use the archived classifications in [imaging_signs.npz](imaging_signs.npz)
 to reproduce the comparison and its confidence bands without the raw
 coordinates. From the repository's calculations directory, run
-`python -B comparison/compare.py` and `python -B comparison/plot.py --out figures`.
+`python -B comparison/compare.py`, `python -B comparison/paired.py` and `python -B comparison/plot.py --out figures`.
 
 Reclassifying individual images requires the three original coordinate
 files. The [simulation instructions](../../verification/revision_followup/README.md)
@@ -37,3 +37,9 @@ the averaged curve and the unperturbed curve on the 25-point grid.
   run A/B/C, stored shot). The array `noise015` has an additional leading
   realization axis. For block resampling, keep all realizations for a
   given shot together and preserve the order of shots within each run.
+
+For the paired analysis in Fig. S21(b,c), run `python -B comparison/paired.py`
+from the calculations directory. The same shot index identifies the original
+gas configuration and all 16 noisy versions. The [control pairs](../comparison/control_pairs.csv)
+preserve both outcomes for each control in a four-cell count table per temperature.
+See the [calculation guide](../README.md) for the bootstrap and the raw replay.

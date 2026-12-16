@@ -82,7 +82,8 @@ support a universal threshold at N = 55.
 
 The [calculation guide](calculations/README.md) gives the commands for reproducing
 the shell comparisons at $N=15$ and $21$ (Note 3, Fig. S7), the comparison with
-independent draws from the same one-body density (Note 8, Fig. S21) and the exact
+independent draws from the same one-body density and the [paired imaging test](calculations/comparison/paired.csv)
+(Note 8, Fig. S21), and the exact
 obtuse-triangle probability at $N=3$ with and without position noise (Note 10, Fig. S23).
 
 [`verification/revision_followup/`](verification/revision_followup/README.md) contains
