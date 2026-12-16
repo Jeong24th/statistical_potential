@@ -122,7 +122,7 @@ def main():
             stats[name] = dict(halfwidth=float(w[k]), excludes_zero=len(outside),
                                temperatures_excluding_zero=outside.tolist())
         summary["blocks"][str(block)] = stats
-        print("block", block, "widths", w, "nonzero changes", stats["change"]["excludes_zero"])
+        print("block", block, "half-widths", w, "change intervals excluding zero", stats["change"]["excludes_zero"])
         if block == PRIMARY:
             primary = w
     fields = ["T", "F0", "F015", "ind0", "ind015"]

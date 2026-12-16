@@ -80,7 +80,7 @@ Use the long runs to estimate the difference between ensembles without added noi
 
 ### Paired analysis for Fig. S21
 
-* **Panel (a).** [Long-run probabilities](comparison/difference.csv) use 9,000 gas shots and 20,000 independent controls per temperature. At $\tau=1$, the gas minus control difference before rounding is $-0.18969$.
+* **Panel (a).** [Long-run probabilities](comparison/difference.csv) use 9,000 gas shots and 20,000 independent controls per temperature. At $\tau=1$, subtracting the unrounded probabilities gives $-0.18969444\ldots$, reported as $-0.190$.
 * **Panel (b).** [Paired estimates](comparison/paired.csv) use the same 1,800 short-run gas configurations and the same 20,000 control configurations before and after adding independent Gaussian coordinate errors of width $0.15a_0$. The `F0`, `F015`, `ind0` and `ind015` columns give the two probabilities at both widths. `D0` and `D015` are $\Delta_\sigma=P_{\rm F}-P_{\rm ind}$ without and with noise.
 * **Panel (c).** `change` gives $\Delta_\sigma-\Delta_0$ with its own 95% simultaneous band over the 25 temperatures. Each `*_lo` and `*_hi` pair bounds its own curve. At $\tau=1$, the matched difference moves from $-0.18558$ to $-0.12988$, a change of $+0.05570$ with band $[0.01981,0.09160]$. At $\tau=0.67$ it moves from $+0.02659$ to $+0.01219$, a change of $-0.01441$ with band $[-0.05030,0.02149]$. The sign of the change is unresolved there.
 
