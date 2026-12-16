@@ -107,7 +107,7 @@ def extreme_roots(temps, y):
         raise ValueError("unexpected endpoint signs in bootstrap")
 
     def interpolate(i):
-        a, b = z[np.arange(REPS), i], z[np.arange(REPS), i+1]
+        a, b = z[np.arange(len(z)), i], z[np.arange(len(z)), i+1]
         return temps[i] + (temps[i+1] - temps[i]) * a / (a - b)
 
     first = np.argmax(z <= 0, axis=1) - 1
@@ -152,6 +152,26 @@ def bootstrap(temps, signs):
     return result
 
 
+def baseline_check(temps, original):
+    """Reproduce the original 2000 draws per block length for the short baseline."""
+    rng = np.random.Generator(np.random.PCG64(834753))
+    result = {}
+    for length in LENGTHS:
+        # Preserve the original order: replicate, run, then block start.
+        starts = rng.integers(N, size=(2000, len(RUNS), N // length))
+        counts = np.zeros((2000, len(temps)), dtype=np.int32)
+        for run in range(len(RUNS)):
+            x = original[:, run, :].T
+            pref = np.pad(np.cumsum(np.tile(x, (2, 1)), axis=0, dtype=np.int32),
+                          ((1, 0), (0, 0)))
+            blocks = pref[length:N+length] - pref[:N]
+            counts += blocks[starts[:, run]].sum(axis=1, dtype=np.int32)
+        first, last = extreme_roots(temps, counts)
+        result[str(length)] = dict(first=ci(first), last=ci(last),
+                                   distinct_endpoints=int(np.count_nonzero(last-first > 1e-12)))
+    return dict(reps_per_length=2000, seed=834753, intervals=result)
+
+
 def analyze(temps, signs, archived):
     counts = {key: x.sum(axis=(1, 2)) for key, x in signs.items()}
     counts.update(archived)
@@ -181,6 +201,7 @@ def analyze(temps, signs, archived):
         max_abs_delta_p=float(np.abs(f11 - base).max() / TOTAL),
         max_abs_delta_p_by_factor={key: float(abs(y-base).max()/TOTAL) for key, y in counts.items()},
         contrast_060_minus_058=float((f11[c] - f11[b]) / TOTAL),
+        baseline_bootstrap=baseline_check(temps, signs["base"]),
         bootstrap=bootstrap(temps, signs))
 
 

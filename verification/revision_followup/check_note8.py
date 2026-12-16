@@ -202,6 +202,13 @@ if __name__ == "__main__":
     assigned = [round(float(e["assigned"]), 3) for e in events]
     assert assigned == [0.636, 0.648, 0.667]
     s3 = read("calculations/imaging/s3_crossings.json")
+    intervals = s3["baseline_bootstrap"]["intervals"]
+    for row in read("verification/revision_followup/mc_sampling_diagnostics.json")["block_bootstrap"]:
+        both = intervals[str(row["block_length"])]
+        np.testing.assert_allclose(both["first"], row["crossing_ci95"], atol=1e-12, rtol=0)
+        for endpoint in ("first", "last"):
+            lo, hi = both[endpoint]
+            assert all(lo <= hit["assigned"] <= hi for hits in s3["calibration"].values() for hit in hits)
     assert result["crossings"]["multiple_table"] == ["Tx1.1"]
     for factor, hits in s3["calibration"].items():
         observed = result["crossings"]["table_s3"][factor]["events"]

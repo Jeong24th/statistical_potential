@@ -20,8 +20,27 @@ All units are oscillator units
 
 For both datasets, the bootstrap resamples circular blocks independently within each run,
 using the same block indices across all temperatures of that run. The 2.5th and 97.5th
-percentiles of the pooled crossings give the interval for each block length (10, 20 or
+percentiles of the first pooled intersections on heating give the interval for each block length (10, 20 or
 50 stored samples, 2000 replicates each, NumPy random seed 834753).
+The [short-run sensitivity check](../../calculations/imaging/README.md#temperature-assignment-in-table-s3)
+also uses the last intersection in each bootstrap sample. Both choices
+give 0.63–0.68 at the precision of Table S3. This resampling convention
+does not select a subset of the observed crossings.
+
+### Floating-point checks for the coldest shots
+
+At true temperature 0.40 the most sensitive example at $f=0.8$ is run B,
+zero-based index 16. The [archived check](shot_precision_check.json) uses
+the literal 0.32 and estimates the condition number by the extreme
+eigenvalue ratio. It gave about $1.5 \times 10^{16}$ and ten weak-pair
+sign differences from a 50-digit inverse. Evaluating the assigned
+temperature as 0.8 times 0.4 in binary64 gives 0.32000000000000006.
+An independent evaluation with this input and a singular-value estimate
+gave about $1.7 \times 10^{16}$ and 27 differences. Both versions agree
+on the strongest pair and its sign. The condition estimate and the number
+of weaker signs affected by rounding depend on the implementation.
+The [separate check at 0.44](../../calculations/imaging/README.md#temperature-assignment-in-table-s3)
+concerns a different shot in run C.
 
 ## Checking the crossings and radial densities
 

@@ -64,6 +64,15 @@ All three assigned values lie in the unperturbed short-run interval
 0.63–0.68. The maximum absolute probability change, 0.084, is a property
 of the whole curve. No choice of crossing enters that statistic.
 
+The unperturbed short-run curve has one crossing (0.639). Bootstrap curves
+can have more than one. Replaying the original 2000 draws per block length
+(seed 834753), 400 of the draws with 20-shot blocks have distinct first
+and last intersections. Taking the first gives [0.632653, 0.679000] and
+taking the last gives [0.633000, 0.681380] for the percentile intervals.
+Both round to 0.63–0.68, as do the results for blocks of 10 and 50. All
+six assigned crossings lie inside both unrounded intervals at every block
+length. This comparison alone does not establish equivalence.
+
 The rise from 0.58 to 0.60 is 15/1800 = 0.0083. The three run-level changes
 in counts are −2, −1 and +18. We resample circular blocks independently in
 each run using the same indices for every temperature and for both classifiers.
