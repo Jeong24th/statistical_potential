@@ -10,7 +10,7 @@ The mapping of equilibrium configurational statistics is exact for ideal fermion
 - `main_fig_N6_combined.py` — one-body density, negative log conditional density, effective-potential minimum, and dominant forces for $N=6$ (Fig. 2).
 - `verification/low_temperature/plot_force_figures.py` — both panels of Fig. 3 from the archived refined $N=55$, $\varphi=2$ configuration and its 80-digit pair forces. The same command produces Figs. S9 and S16.
 - `melting_analysis.py` — two-panel $N=55$ temperature scan with shared structural-regime shading (Fig. 4), complementary SI diagnostics, and the $N=6$ comparison.
-- `phase_diagram.py` — dominant-force sign at each of the 702 sampled configurations (Fig. 5). All 162 samples in the three coldest columns use extended-precision results. [Grid, coordinates, precision checks and plotting instructions](verification/figure5/README.md)
+- `phase_diagram.py` — sign of the strongest canonical pair force at each of the 702 sampled configurations (Fig. 5). All 162 samples in the three coldest columns use extended-precision results. [Grid, coordinates, precision checks and plotting instructions](verification/figure5/README.md)
 
 `vtotal_minimize.py` and `strongest_bond.py` run independent binary64 minimizations for comparison. Run `python melting_analysis.py 55` for Fig. 4, the right panel of Fig. S10 and Fig. S12. Run `python melting_analysis.py 6` for the left panel of Fig. S10 and the data plotted in Fig. S11. On a fresh checkout this command computes and caches the six-particle scan. In the supplement, the small radii in Fig. S11(b) are labeled as numerical residuals.
 
@@ -35,7 +35,8 @@ described in Methods ("Ensemble Monte Carlo") and Supplementary Note 8. It inclu
 the raw chains for the N=55 production runs and the N=6 comparison, and the scripts
 for Figs. S19 and S20. The three long N=55 runs give a pooled crossover at
 $k_{\rm B}T_\times/(\hbar\omega)=0.661$ (95% block-bootstrap interval 0.653–0.671).
-The radial marginals remain unimodal across the structural level crossings.
+The radial densities show no resolved second peak across the structural level crossings.
+See the [peak criterion and the Fig. S20 guides](mc_ensemble/README.md#radial-densities).
 The separate robustness runs have an unperturbed pooled crossover of 0.639
 (Table S3). See [ensemble runs](mc_ensemble/README.md) and
 [robustness checks](verification/revision_followup/README.md).
@@ -88,8 +89,10 @@ obtuse-triangle probability at $N=3$ with and without position noise (Note 10, F
 
 [`verification/revision_followup/`](verification/revision_followup/README.md) contains
 the $N=55$ mode comparison (Fig. S6), the dimensional-lifting checks (Fig. S17 and
-additional $N=55$ diagnostics) and tests of how position noise, temperature
-misassignment and a missed atom affect the bond statistics (Table S3).
+additional $N=55$ diagnostics) and the original tests of position noise, temperature
+misassignment and a missed atom (Table S3). The row for $\sigma=0.15a_0$
+uses [16 noise realizations per gas shot](calculations/imaging/README.md).
+The [paired comparison](calculations/comparison/paired.csv) in Fig. S21 also includes the independent controls.
 The earlier $N=3$ importance-sampling calculation is retained for historical comparison.
 The three raw robustness runs are available from the authors on request.
 The repository supplies their SHA-256 checksums, generation scripts and summary results.

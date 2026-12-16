@@ -80,7 +80,7 @@ fig.tight_layout()
 fig.savefig(os.path.join(OUTDIR, "fig_SM_mc_crossover.pdf"), bbox_inches="tight")
 print("wrote fig_SM_mc_crossover.pdf")
 
-# ---------------- figure 2: radial marginals (unimodal, nearly T-independent) --
+# ---------------- figure 2: radial marginals and the radii at selected minima --
 def kde(x, npts=300, bw_scale=1.0):
     x = np.asarray(x, float)
     grid = np.linspace(0, max(1.2, x.max() * 1.05), npts)
@@ -100,20 +100,28 @@ for col, Tv in zip(colors, show_T):
     r1 = np.concatenate([r["obs"][i, :, 0] for r in runs55])
     r3 = np.concatenate([r["obs"][i, :, 2] for r in runs55])
     g, d = kde(r1)
-    ax2[0].plot(g, d, color=col, lw=1.2, label=rf"$T={T55[i]:.2f}$")
+    ax2[0].plot(g, d, color=col, lw=1.2, label=rf"${T55[i]:.2f}$")
     g, d = kde(r3)
     ax2[1].plot(g, d, color=col, lw=1.2)
-# mode-level (argmin) markers
-for x, lab in ((0.0, "G"), (0.30, "I"), (0.43, "P")):
-    ax2[0].axvline(x, ls=":", lw=0.8, c="gray")
-    ax2[0].text(x + 0.01, ax2[0].get_ylim()[1] * 0.92, lab, fontsize=8, c="gray")
-for x, lab in ((0.43, "P"), (0.70, "I/G")):
-    ax2[1].axvline(x, ls=":", lw=0.8, c="gray")
-    ax2[1].text(x + 0.01, ax2[1].get_ylim()[1] * 0.92, lab, fontsize=8, c="gray")
+# Use one archived minimum for each regime, the same one in both panels.
+mode_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                         "verification", "revision_followup", "mode_vs_phi.json")
+with open(mode_file, encoding="utf8") as f:
+    modes = {row["phi"]: row for row in json.load(f)["rows"]}
+for phi, label in [(0.5, "G"), (1.0, "I"), (2.0, "P")]:
+    mode = modes[phi]
+    assert mode["regime"] == label
+    for panel, radius in zip(ax2, ("r_min", "r3")):
+        x = mode[radius]
+        panel.axvline(x, ls=":", lw=0.8, c="gray")
+        panel.text(x, 1.02, label, transform=panel.get_xaxis_transform(),
+                   ha="center", va="bottom", fontsize=8, color="#454545")
 ax2[0].set_xlabel(r"$r_{\min}/a_0$")
 ax2[0].set_ylabel(r"probability density")
 ax2[0].set_xlim(0, 0.9)
-ax2[0].legend(frameon=False, fontsize=8)
+ax2[0].legend(frameon=False, fontsize=8, loc="upper right")
+ax2[0].text(0.80, 1.02, r"$k_{\rm B}T/(\hbar\omega)$",
+            transform=ax2[0].transAxes, ha="center", va="bottom", fontsize=8)
 ax2[0].text(0.02, 0.93, "(a)", transform=ax2[0].transAxes)
 ax2[1].set_xlabel(r"$r_{3}/a_0$ (third-smallest radius)")
 ax2[1].set_xlim(0.3, 1.15)

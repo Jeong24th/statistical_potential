@@ -23,6 +23,36 @@ using the same block indices across all temperatures of that run. The 2.5th and 
 percentiles of the pooled crossings give the interval for each block length (10, 20 or
 50 stored samples, 2000 replicates each, NumPy random seed 834753).
 
+## Checking the crossings and radial densities
+
+From the repository root, run `python -B verification/revision_followup/check_note8.py`.
+The [script](check_note8.py) uses archived data and requires NumPy. It checks the
+crossings in Table S3, the positions of the guides in Fig. S20 and the peak criterion
+in [the ensemble analysis](../../mc_ensemble/README.md#radial-densities).
+It extends the bandwidth comparison to individual runs as well as pooled data
+(25 temperatures, two radii, four groups and three bandwidths).
+It also repeats the two-particle separation test, comparing the numerical
+cumulative sum and the analytic CDF on the same grid.
+Add `--output FILE` for a detailed JSON report. The default run only prints a summary.
+
+## Reproducing Table S3
+
+The [original results](robustness.json) cover the unperturbed shots, noise widths
+$0.01$, $0.03$, $0.10$ and $0.30$ in units of $a_0$, assigned temperature errors
+and one missed atom. For the additional row at $0.15a_0$, see the
+[imaging results](../../calculations/imaging/imaging_noise.json) and
+[replay instructions](../../calculations/imaging/README.md). On the same 1,800 gas
+shots per temperature, averaging 16 noise realizations per shot gives a crossing
+of 0.650 and a maximum absolute probability change of 0.059 at $\tau=0.55$.
+The gas-minus-control change in [Fig. S21(c)](../../calculations/comparison/paired.csv)
+is a separate statistic.
+
+The crossing in Table S3 is the first crossing of one half as the true
+temperature increases. We interpolate linearly between adjacent pooled
+probabilities. With the assigned temperature $1.1T$ the three crossings are
+0.578, 0.589 and 0.606 on the true scale, or 0.636, 0.648 and 0.667 on the
+assigned scale. The table lists the first pair.
+
 The three robustness runs used for Table S3 were `A random 11`, `B crystal 22`, `C mixed 33`
 with `burn = 3000`, `sweeps = 6000`, `thin = 10` (600 stored configurations per temperature and run).
 The `.npz` files are not stored in the repository (about 13 MB each); `robustness.json` contains

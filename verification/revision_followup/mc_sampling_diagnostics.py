@@ -7,7 +7,7 @@ For the unperturbed stored configurations of the three replica-exchange runs
   * estimates the integrated autocorrelation time of the attraction indicator per run and
     temperature (initial positive sequence estimator) and the resulting effective sample
     size and standard error of P_att, and the run-to-run spread of P_att (standard deviation
-    across the three runs, as quoted in Note 8, and the range),
+    across the three runs and the range),
   * locates the crossover T_x where the pooled P_att crosses one half (linear interpolation),
   * gives a 95% block-bootstrap interval for T_x (2000 replicates, block lengths 10, 20, 50,
     the same blocks used at every temperature).
@@ -94,7 +94,7 @@ def robustness_diagnostics(shots, replicates):
     out['block_bootstrap'] = bootstrap_crossing(temps, S, replicates)
     out['ess_min'] = min(v['ess'] for v in out['diagnostics'])
     out['se_max'] = max(v['se'] for v in out['diagnostics'])
-    out['run_spread_sd_max'] = max(v['run_spread_sd'] for v in out['diagnostics'])   # 'run-to-run spread' of Note 8
+    out['run_spread_sd_max'] = max(v['run_spread_sd'] for v in out['diagnostics'])
     out['run_spread_range_max'] = max(v['run_spread_range'] for v in out['diagnostics'])
     return out
 
