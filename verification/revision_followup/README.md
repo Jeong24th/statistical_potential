@@ -47,11 +47,15 @@ of 0.650 and a maximum absolute probability change of 0.059 at $\tau=0.55$.
 The gas-minus-control change in [Fig. S21(c)](../../calculations/comparison/paired.csv)
 is a separate statistic.
 
-The crossing in Table S3 is the first crossing of one half as the true
-temperature increases. We interpolate linearly between adjacent pooled
-probabilities. With the assigned temperature $1.1T$ the three crossings are
-0.578, 0.589 and 0.606 on the true scale, or 0.636, 0.648 and 0.667 on the
-assigned scale. The table lists the first pair.
+Table S3 reports all crossings of one half on each pooled curve. We
+interpolate between adjacent points in order of increasing true temperature.
+For $f=1.1$, the pairs of true and assigned temperatures are 0.578 (0.636),
+0.589 (0.648) and 0.606 (0.667). The original scalar `T_cross` in
+[robustness.json](robustness.json) retains the first intersection for
+compatibility. Use [the full list](../../calculations/imaging/s3_crossings.json)
+for temperature offsets. The [replay](../../calculations/imaging/README.md#temperature-assignment-in-table-s3)
+also tests the increase from 893 to 908 of 1800 between 0.58 and 0.60.
+The simultaneous 95% interval for this probability change includes zero.
 
 The three robustness runs used for Table S3 were `A random 11`, `B crystal 22`, `C mixed 33`
 with `burn = 3000`, `sweeps = 6000`, `thin = 10` (600 stored configurations per temperature and run).

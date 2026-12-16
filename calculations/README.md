@@ -30,6 +30,7 @@ Run `python -B check_results.py` for a read-only check with NumPy. It compares t
 | Ref. [26], Eq. (8) and Fig. 4 | [Search](ref26_audit/analysis/search.json) and [scale and force tests](ref26_audit/analysis/shape_test.json) | Independent minima, force residuals, energy bounds and [additional temperatures](ref26_audit/analysis/additional_temperatures.json) |
 | Competing minima at $N=21$ | Third case in [shell minima](shells/shell_minima.json) | Potential difference and ratio of peak densities |
 | Independent positions at $N=55$ | [Long runs](comparison/difference.csv) and [paired imaging analysis](comparison/paired.csv) | [Sampling and high-precision tests](control/README.md) |
+| Temperature assignment in Table S3 | [All crossings and simultaneous intervals](imaging/s3_crossings.json) | [Signs](imaging/s3_f11_signs.npz) and [verification](imaging/s3_crossings.py) |
 | Imaging resolution and postselection | [Noise curves](imaging/imaging_noise.json) and [shot yield](comparison/statistics.json) | [Imaging protocol](imaging/README.md) and [precision audit](imaging/imaging_audit.json) |
 
 The columns for temperature use $\tau=k_{\rm B}T/(\hbar\omega)$. The [paired comparison](comparison/paired.csv) measures the effect of imaging noise using the same configurations in both conditions.
@@ -77,6 +78,10 @@ python -B comparison/plot.py --out figures
 ~~~
 
 Use the long runs to estimate the difference between ensembles without added noise. To isolate the effect of noise, use the paired short runs in panels (b) and (c).
+
+### Temperature assignment in Table S3
+
+Run `python -B imaging/s3_crossings.py` from this directory. The script checks all six crossings across the four temperature offsets. It also reproduces the simultaneous interval for the small rise at $f=1.1$ from the archived classifications. See the [method and replay instructions](imaging/README.md#temperature-assignment-in-table-s3).
 
 ### Paired analysis for Fig. S21
 

@@ -75,7 +75,7 @@ def half_tests(t, obs):
         other[name] = crossings(t, rows["attractive"], 20000)
     return dict(method="Ascending true tau. Each bracket has opposite signs of 2*count - denominator. "
                 "Linearly interpolate. Count an exact grid value once. A touch has equal signs on both sides. "
-                "The archived convention takes the first event. noise0.15_mean averages 16 draws per "
+                "Table S3 includes all pooled events. Legacy scalar fields store the first. noise0.15_mean averages 16 draws per "
                 "original shot before interpolation. Its denominator counts repeated draws, not independent shots.",
                 multiple_table=[k for k,v in table.items() if len(v["events"])>1],
                 multiple_noise_seeds=[k for k,v in trials.items() if len(v["events"])>1],
@@ -201,6 +201,17 @@ if __name__ == "__main__":
     events = result["crossings"]["table_s3"]["Tx1.1"]["events"]
     assigned = [round(float(e["assigned"]), 3) for e in events]
     assert assigned == [0.636, 0.648, 0.667]
+    s3 = read("calculations/imaging/s3_crossings.json")
+    assert result["crossings"]["multiple_table"] == ["Tx1.1"]
+    for factor, hits in s3["calibration"].items():
+        observed = result["crossings"]["table_s3"][factor]["events"]
+        for field in ("tau", "assigned"):
+            np.testing.assert_allclose([e[field] for e in observed], [h[field] for h in hits],
+                                       atol=1e-12, rtol=0)
+    trials = result["crossings"]["noise_realizations"]
+    noise = [e["tau"] for row in trials.values() for e in row["events"]]
+    assert len(noise) == 22 and (round(min(noise), 3), round(max(noise), 3)) == (.614, .680)
+    assert len(result["crossings"]["multiple_noise_seeds"]) == 3
     assert result["kde"]["checks"] == 600 and not result["kde"]["exceptions"]
     print("Table S3, f=1.1, assigned crossings:", assigned)
     print("Fig. S20, third radii at G, I and P minima:",

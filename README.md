@@ -38,7 +38,11 @@ $k_{\rm B}T_\times/(\hbar\omega)=0.661$ (95% block-bootstrap interval 0.653–0.
 The radial densities show no resolved second peak across the structural level crossings.
 See the [peak criterion and the Fig. S20 guides](mc_ensemble/README.md#radial-densities).
 The separate robustness runs have an unperturbed pooled crossover of 0.639
-(Table S3). See [ensemble runs](mc_ensemble/README.md) and
+(Table S3). For a 10% overestimate of the temperature, the assigned crossings
+are 0.636, 0.648 and 0.667. All lie in the short-run baseline interval 0.63–0.68.
+The [test of the intervening rise](calculations/imaging/README.md#temperature-assignment-in-table-s3)
+gives a simultaneous 95% interval of [−0.0367, 0.0533] for the change of +0.0083.
+See [ensemble runs](mc_ensemble/README.md) and
 [robustness checks](verification/revision_followup/README.md).
 
 ## Supplementary Note 7 checks
