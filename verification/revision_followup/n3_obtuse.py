@@ -1,10 +1,10 @@
-"""N=3 fermions in a 2D isotropic harmonic trap: probability that the three particles form an
-obtuse triangle (= probability that one canonical pair force is attractive) versus temperature
-(Supplementary Note 10 of the revised manuscript).
+"""Historical importance-sampling estimate of the obtuse-triangle probability
+for N=3 fermions in a 2D isotropic harmonic trap. Fig. S23 uses the exact
+formulas in Supplementary Note 10. See ../../calculations/README.md for commands.
 
 The exact weight exp(-beta_phi V_total) is sampled by importance sampling from the Gaussian trap
 factor with weight det K.  Units hbar = m = omega = 1, lengths in a0.
-Outputs (this directory): n3_obtuse.json, n3_obtuse.png
+Outputs (this directory): n3_obtuse.json, n3_obtuse.png, n3_obtuse.pdf
 """
 import json
 from pathlib import Path

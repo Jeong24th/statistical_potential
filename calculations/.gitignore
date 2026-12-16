@@ -1,0 +1,4 @@
+/figures/
+/ref26_audit/sources/
+/control/*_raw.csv
+/control/check_*.npz

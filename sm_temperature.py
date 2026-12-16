@@ -70,7 +70,7 @@ def compute_forces(pc, N, s2, bp):
     return forces, fm, fa
 
 # ═══════════════════════════════════════════════════════════════
-# Fig. S7: V_total contour and forces for N=6 at four temperatures
+# Fig. S8: V_total contour and forces for N=6 at four temperatures
 # ═══════════════════════════════════════════════════════════════
 print("=== N=6 temperature evolution ===")
 fig3, axes3 = plt.subplots(1, 4, figsize=(9, 2.5))
@@ -123,7 +123,7 @@ fig3.savefig(os.path.join(out, f'fig_SM_temp_N6.png'),dpi=300,bbox_inches='tight
 print("Saved fig_SM_temp_N6")
 
 # ═══════════════════════════════════════════════════════════════
-# Independent N=55 search for comparison with Fig. S8 at four temperatures
+# Independent N=55 search for comparison with Fig. S9 at four temperatures
 # ═══════════════════════════════════════════════════════════════
 print("=== N=55 temperature evolution ===")
 fig4, axes4 = plt.subplots(1, 4, figsize=(9, 2.5))

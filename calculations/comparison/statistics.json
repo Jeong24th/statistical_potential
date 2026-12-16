@@ -1,0 +1,36 @@
+{
+  "seed": 8716001,
+  "replicates": 10000,
+  "primary_block": 20,
+  "detection_probability": 0.05953855510552941,
+  "missed_mean": 2.75,
+  "shots_per_1000": 16795.839237743425,
+  "ideal": {
+    "20": {
+      "halfwidth": 0.017984166666666614,
+      "excludes_zero": 24
+    },
+    "10": {
+      "halfwidth": 0.018238888888888916,
+      "excludes_zero": 24
+    },
+    "50": {
+      "halfwidth": 0.017967499999999904,
+      "excludes_zero": 24
+    }
+  },
+  "noise": {
+    "20": {
+      "halfwidth": 0.013762569444444454,
+      "excludes_zero": 23
+    },
+    "10": {
+      "halfwidth": 0.013657152777777863,
+      "excludes_zero": 23
+    },
+    "50": {
+      "halfwidth": 0.013830763888888792,
+      "excludes_zero": 23
+    }
+  }
+}

@@ -19,9 +19,9 @@ The retained numerical comparisons are:
 | Current result | Reproduction |
 |---|---|
 | N = 55 canonical/minimum-norm comparison, Table S2 in Section 4 | `low_temperature/review_checks.py self-stress` |
-| Numerical check of the N = 4 lift in Fig. S16, Section 3 | `revision_followup/lifting_checks.py` |
+| Numerical check of the N = 4 lift in Fig. S17, Section 3 | `revision_followup/lifting_checks.py` |
 
-Figure S17 shows how the minimum-norm decomposition can violate cluster separability. At infinite separation, two collinear dimers retain two inter-dimer pair forces of magnitude $u/2$, where $u$ is the repulsive force within an isolated dimer.
+Figure S18 shows how the minimum-norm decomposition can violate cluster separability. At infinite separation, two collinear dimers retain two inter-dimer pair forces of magnitude $u/2$, where $u$ is the repulsive force within an isolated dimer.
 
 For $N\geq3$ and $D\geq2$ at finite positive temperature, every cluster-separable central decomposition has an attractive pair for some configurations. An isolated obtuse triangle has a unique decomposition. For planar systems with $N\geq4$, individual bond signs can depend on the decomposition.
 

@@ -1,6 +1,6 @@
 # Low-temperature precision audit and polynomial-limit checks
 
-The numerical audit uses the archived data in this directory. To plot Figs. 3, S8 and S15 from these data, also install Matplotlib.
+The numerical audit uses the archived data in this directory. To plot Figs. 3, S9 and S16 from these data, also install Matplotlib.
 
 ## Install and run
 
@@ -88,8 +88,8 @@ python verification/low_temperature/plot_force_figures.py
 ```
 
 The script uses the stored coordinates and archived 80-digit pair forces rounded
-to binary64 for plotting. Fig. 3 and Fig. S15 use the refined phi = 2 configuration.
-Fig. S8 uses the four configurations at phi = 0.5, 1, 2 and 3, including the
+to binary64 for plotting. Fig. 3 and Fig. S16 use the refined phi = 2 configuration.
+Fig. S9 uses the four configurations at phi = 0.5, 1, 2 and 3, including the
 refined coordinates at 2 and 3. Its phi = 3 panel has 34 distinct attractive
 and 19 distinct repulsive dominant bonds. The PDFs are written under `figures/`
 at the repository root. Use `--output DIR` to choose another destination.
@@ -168,7 +168,7 @@ assembly have different rounding behavior; both diagnostics are recorded.
 These original N = 55 checks alone do not validate other particle numbers, the
 full interpolated boundary, a T -> 0 sign pattern, or the Monte Carlo ensemble.
 The additional finite-temperature cases and analytic limit are treated separately below.
-The original caches in `data/original/` are retained for search reconstruction. Use `plot_force_figures.py` to draw Figs. 3, S8 and S15 from the archived force data.
+The original caches in `data/original/` are retained for search reconstruction. Use `plot_force_figures.py` to draw Figs. 3, S9 and S16 from the archived force data.
 
 ## Follow-up: self-stress, smaller closed shells, and the flat-kernel limit
 

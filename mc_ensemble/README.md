@@ -10,8 +10,8 @@ ladder with the temperature-dependent swap rule described in Methods.
 - `mc_ensemble.py` — sampler (`run`), exact-N=2 validation (`validate`), pooled analysis
   with autocorrelation/ESS/split-R-hat diagnostics, Wilson intervals, and KDE modality
   tests (`analyze`).
-- `make_si_figs.py` — plots the data for Fig. S18 (`fig_SM_mc_crossover.pdf`) and
-  Fig. S19 (`fig_SM_mc_marginals.pdf`) from the run outputs, and prints the per-run crossover
+- `make_si_figs.py` — plots the data for Fig. S19 (`fig_SM_mc_crossover.pdf`) and
+  Fig. S20 (`fig_SM_mc_marginals.pdf`) from the run outputs, and prints the per-run crossover
   temperatures.
 - `out/N55_run{A,B,C}.npz` — three independent N=55 replica-exchange runs (gas-like, crystalline and
   mixed initializations; 25 temperatures, 3x10^4 measurement sweeps, thinning 10).
@@ -39,6 +39,8 @@ bond crosses one half at $k_{\rm B}T_\times/(\hbar\omega)=0.661$
 runs give 0.6597, 0.6595 and 0.6660, with an rms spread of 0.003 about their mean.
 The unperturbed pooled crossing of 0.639 in Table S3 comes from three separate
 [robustness runs](../verification/revision_followup/README.md).
+The [calculation guide](../calculations/README.md) covers the comparison with
+independent draws from the same one-body density in Fig. S21.
 For N=6 the probability stays below 0.07 at all sampled temperatures. The radial
 marginals remain unimodal and nearly temperature-independent across the structural
 level crossings.

@@ -1,4 +1,4 @@
-"""Reproduce Fig. 3 and Supplementary Figs. S8 and S15 from the N=55 precision audit.
+"""Reproduce Fig. 3 and Supplementary Figs. S9 and S16 from the N=55 precision audit.
 
 reference_forces.npz stores the signed 80-digit evaluations rounded for plotting.
 The coordinates at phi = 2 and 3 are the locally refined configurations.
@@ -85,7 +85,7 @@ def make_force_map(positions, forces, phi):
 
 
 def make_distance_histogram(positions, forces):
-    """Fig. S15. Count every unordered pair in 27 equal-width distance bins."""
+    """Fig. S16. Count every unordered pair in 27 equal-width distance bins."""
     i, j = np.triu_indices(len(positions), 1)
     distances = np.linalg.norm(positions[i] - positions[j], axis=1)
     # Preserve the published 27 bins (in oscillator lengths) when binning
@@ -151,7 +151,7 @@ def main(output):
                 ax.set_ylabel(r"$y/a_0$")
             else:
                 ax.tick_params(labelleft=False)
-            print(f"Fig. S8, phi={phi:g}: {attractive} attractive, {repulsive} repulsive")
+            print(f"Fig. S9, phi={phi:g}: {attractive} attractive, {repulsive} repulsive")
         fig.text(0.02, 0.98, r"$N=55$", va="top", fontsize=11)
         save(fig, output, "fig_SM_temp_N55_strongest")
 

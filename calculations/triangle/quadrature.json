@@ -1,0 +1,115 @@
+{
+  "method": "Full determinant shape density integrated over the Jacobi ratio x",
+  "t": "k_B T/(hbar omega)",
+  "mpmath": "1.3.0",
+  "decimal_working_precision": {
+    "tanh_sinh": 60,
+    "gauss_legendre": 40,
+    "closed_form": 70
+  },
+  "notes": "Differences use unrounded numerical values and are not rigorous error bounds.",
+  "max_abs_tanh_sinh_minus_closed": "4.4756391e-60",
+  "max_abs_tanh_sinh_minus_gauss_legendre": "1.4389401e-39",
+  "results": [
+    {
+      "t": "0.1",
+      "integral_x_0.75_to_1": "0.00000000193256831901227194119947763289810506902786",
+      "integral_x_0_to_1": "0.0000000123669215562212974830122992765571176688373",
+      "probability_tanh_sinh": "0.468807449831379031909930710329166226371886",
+      "probability_gauss_legendre": "0.468807449831379031909930710329",
+      "probability_closed": "0.468807449831379031909930710329166226371886",
+      "abs_tanh_sinh_minus_closed": "4.4756391e-60",
+      "abs_tanh_sinh_minus_gauss_legendre": "2.5393638e-41"
+    },
+    {
+      "t": "0.15",
+      "integral_x_0.75_to_1": "0.0000015235481175736784107036927232365791193589",
+      "integral_x_0_to_1": "0.00000971747094385584078674017514447652278667204",
+      "probability_tanh_sinh": "0.47035328215835424588239478174591386612202",
+      "probability_gauss_legendre": "0.470353282158354245882394781746",
+      "probability_closed": "0.47035328215835424588239478174591386612202",
+      "abs_tanh_sinh_minus_closed": "3.6627404e-63",
+      "abs_tanh_sinh_minus_gauss_legendre": "3.0923317e-42"
+    },
+    {
+      "t": "0.2",
+      "integral_x_0.75_to_1": "0.0000433047758821612696755505366804304846401178",
+      "integral_x_0_to_1": "0.000272314496613694826385027670493053314493861",
+      "probability_tanh_sinh": "0.477074593023889552644850672893602852047594",
+      "probability_gauss_legendre": "0.477074593023889552644850672894",
+      "probability_closed": "0.477074593023889552644850672893602852047594",
+      "abs_tanh_sinh_minus_closed": "1.361687e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "2.4914814e-42"
+    },
+    {
+      "t": "0.3",
+      "integral_x_0.75_to_1": "0.00128439094347032600708956091008752719304919",
+      "integral_x_0_to_1": "0.00757373076730710445994093229705191765236062",
+      "probability_tanh_sinh": "0.508754925253436476520903075665743530590087",
+      "probability_gauss_legendre": "0.508754925253436476520903075666",
+      "probability_closed": "0.508754925253436476520903075665743530590087",
+      "abs_tanh_sinh_minus_closed": "1.0991434e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "4.9689185e-42"
+    },
+    {
+      "t": "0.5",
+      "integral_x_0.75_to_1": "0.0194649534063346137215328903475574770918767",
+      "integral_x_0_to_1": "0.0999091475094803691111459579079767692953983",
+      "probability_tanh_sinh": "0.584479616478188432770326835161143815707498",
+      "probability_gauss_legendre": "0.584479616478188432770326835161",
+      "probability_closed": "0.584479616478188432770326835161143815707498",
+      "abs_tanh_sinh_minus_closed": "5.6759573e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "5.9876607e-42"
+    },
+    {
+      "t": "0.8",
+      "integral_x_0.75_to_1": "0.0767933727565382041545334959995471809655202",
+      "integral_x_0_to_1": "0.353981956665807410235875360307905408572522",
+      "probability_tanh_sinh": "0.650824466985799862582942275923411206568762",
+      "probability_gauss_legendre": "0.650824466985799862582942275923",
+      "probability_closed": "0.650824466985799862582942275923411206568762",
+      "abs_tanh_sinh_minus_closed": "7.1429624e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "3.9742508e-42"
+    },
+    {
+      "t": "1",
+      "integral_x_0.75_to_1": "0.112635898374534014266040617248989828743224",
+      "integral_x_0_to_1": "0.500657988046951184175115416525629081795719",
+      "probability_tanh_sinh": "0.674927202184005523993727327482476876385768",
+      "probability_gauss_legendre": "0.674927202184005523993727327482",
+      "probability_closed": "0.674927202184005523993727327482476876385768",
+      "abs_tanh_sinh_minus_closed": "7.8903661e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "4.0159896e-42"
+    },
+    {
+      "t": "2",
+      "integral_x_0.75_to_1": "0.200311784702580376868364283260536467053732",
+      "integral_x_0_to_1": "0.832341537439862197804982719919625375896464",
+      "probability_tanh_sinh": "0.721981695105729987641983463178086593467894",
+      "probability_gauss_legendre": "0.721981695105729987641983463178",
+      "probability_closed": "0.721981695105729987641983463178086593467894",
+      "abs_tanh_sinh_minus_closed": "1.276386e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "9.4170021e-42"
+    },
+    {
+      "t": "5",
+      "integral_x_0.75_to_1": "0.240691317622473464637696454555169287261232",
+      "integral_x_0_to_1": "0.970547417654797749886515583726399704500487",
+      "probability_tanh_sinh": "0.743986269740656945708449564222409052407043",
+      "probability_gauss_legendre": "0.743986269740656945708449564222",
+      "probability_closed": "0.743986269740656945708449564222409052407043",
+      "abs_tanh_sinh_minus_closed": "6.5724721e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "5.1948913e-43"
+    },
+    {
+      "t": "10",
+      "integral_x_0.75_to_1": "0.247579572735353261956917924568749635194445",
+      "integral_x_0_to_1": "0.992534593822723811526766514912936218066113",
+      "probability_tanh_sinh": "0.74832527030158108275268867260569695081473",
+      "probability_gauss_legendre": "0.748325270301581082752688672606",
+      "probability_closed": "0.74832527030158108275268867260569695081473",
+      "abs_tanh_sinh_minus_closed": "1.1778238e-62",
+      "abs_tanh_sinh_minus_gauss_legendre": "1.4389401e-39"
+    }
+  ]
+}

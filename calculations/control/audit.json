@@ -1,0 +1,50 @@
+[
+  {
+    "label": "control",
+    "T": 0.4,
+    "shots": 20000,
+    "disagreements_or_failures": 5,
+    "outside_screen": 0,
+    "extra_corrections": []
+  },
+  {
+    "label": "control_noise",
+    "T": 0.4,
+    "shots": 20000,
+    "disagreements_or_failures": 10,
+    "outside_screen": 0,
+    "extra_corrections": []
+  },
+  {
+    "label": "control",
+    "T": 0.44,
+    "shots": 20000,
+    "disagreements_or_failures": 2,
+    "outside_screen": 0,
+    "extra_corrections": []
+  },
+  {
+    "label": "control_noise",
+    "T": 0.44,
+    "shots": 20000,
+    "disagreements_or_failures": 1,
+    "outside_screen": 0,
+    "extra_corrections": []
+  },
+  {
+    "label": "control",
+    "T": 0.48,
+    "shots": 20000,
+    "disagreements_or_failures": 0,
+    "outside_screen": 0,
+    "extra_corrections": []
+  },
+  {
+    "label": "control_noise",
+    "T": 0.48,
+    "shots": 20000,
+    "disagreements_or_failures": 0,
+    "outside_screen": 0,
+    "extra_corrections": []
+  }
+]

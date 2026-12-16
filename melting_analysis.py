@@ -331,8 +331,8 @@ def plot_fmax(ax):
                 markeredgecolor='k', markeredgewidth=0.4, zorder=5)
     ax.set_ylabel(r'$\max\,|F_{b\to a}|\,a_0/\hbar\omega$')
     ax.set_yscale('log')
-    if N <= 10:
-        ax.text(0.95, 0.90, 'all repulsive', transform=ax.transAxes,
+    if N <= 10 and not any(r['F_max_is_att'] for r in results):
+        ax.text(0.95, 0.90, 'Strongest pair is repulsive', transform=ax.transAxes,
                 fontsize=9, ha='right', va='top', color='#2255CC', fontstyle='italic')
         ax.set_ylim(1e-1, 1e1)
     else:
@@ -383,7 +383,7 @@ if N == 55:
     fig.savefig(OUTPUT_DIR / 'melting_force_N55.pdf', dpi=600, bbox_inches='tight')
     fig.savefig(OUTPUT_DIR / 'melting_force_N55.png', dpi=300, bbox_inches='tight')
 
-    # Supplementary Fig.: the two panels removed from the old main figure.
+    # Fig. S12 shows the N=55 force sums and pair counts.
     fig_si, axes_si = plt.subplots(2, 1, figsize=(6.2, 5.5), sharex=True)
     plt.subplots_adjust(hspace=0.08, left=0.16, right=0.97, bottom=0.12, top=0.97)
     plot_force_sums(axes_si[0])
@@ -398,7 +398,7 @@ if N == 55:
     fig_si.savefig(OUTPUT_DIR / 'fig_SM_melting_N55_sums_counts.png',
                    dpi=300, bbox_inches='tight')
 else:
-    # Keep the four-panel N=6 companion figure in the Supplementary Information.
+    # Fig. S11 shows the four-panel N=6 comparison.
     fig, axes = plt.subplots(2, 2, figsize=(8, 6))
     plt.subplots_adjust(hspace=0.35, wspace=0.35, top=0.92)
     fig.suptitle(rf'$N = {N}$', fontsize=16, fontweight='bold', y=0.98)
@@ -406,7 +406,8 @@ else:
     plot_rmin(axes[0, 1])
     plot_fmax(axes[1, 0])
     plot_pair_counts(axes[1, 1])
-    for ax, label in zip(axes.flat, ('(a)', '(b)', '(c)', '(d)')):
+    radius_label = '(b) Numerical residual' if N == 6 else '(b)'
+    for ax, label in zip(axes.flat, ('(a)', radius_label, '(c)', '(d)')):
         ax.set_xlabel(r'$k_{\rm B}T\,/\,\hbar\omega$')
         panel_label(ax, label)
     fig.savefig(OUTPUT_DIR / f'melting_force_N{N}.pdf',
@@ -416,7 +417,7 @@ else:
 
 print(f"\nSaved melting_force_N{N}.pdf / .png to {OUTPUT_DIR}")
 
-# ── SM figure: Attraction/Repulsion ratio (moved from main Fig 3) ──
+# ── Fig. S10: Attraction/repulsion ratio ──
 fig_sm, ax_sm = plt.subplots(1, 1, figsize=(4, 3))
 ratios = [r['F_att']/r['F_rep'] if r['F_rep']>0 else 0 for r in results]
 if N == 55:
