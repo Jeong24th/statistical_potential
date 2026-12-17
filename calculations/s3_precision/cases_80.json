@@ -1,0 +1,158 @@
+[
+  {
+    "variant": "Tx0.8",
+    "temperature": 0.44,
+    "assigned": "0.352",
+    "run": "C",
+    "shot": 52,
+    "winner": {
+      "pair": [
+        20,
+        27
+      ],
+      "signed_weight": "-370158664725.8066547350843117200950894525645099790226780803482461177688",
+      "attractive": false
+    },
+    "second": {
+      "pair": [
+        0,
+        20
+      ],
+      "signed_weight": "370134795396.0267300455118197353061943876182368380761747692814129395361",
+      "attractive": true
+    },
+    "best_opposite": {
+      "pair": [
+        0,
+        20
+      ],
+      "signed_weight": "370134795396.0267300455118197353061943876182368380761747692814129395361",
+      "attractive": true
+    },
+    "relative_pair_margin": "0.000064484049826594730426411874828796022267475",
+    "relative_sign_margin": "0.000064484049826594730426411874828796022267475",
+    "binary64_2norm_condition_estimate": 49182958108632.14,
+    "double_first_two": [
+      {
+        "pair": [
+          0,
+          20
+        ],
+        "signed_weight": "370260781556.61474609375",
+        "attractive": true
+      },
+      {
+        "pair": [
+          20,
+          27
+        ],
+        "signed_weight": "-370231184445.7318115234375",
+        "attractive": false
+      }
+    ]
+  },
+  {
+    "variant": "noise015_06",
+    "temperature": 0.44,
+    "assigned": "0.44",
+    "run": "C",
+    "shot": 220,
+    "winner": {
+      "pair": [
+        11,
+        41
+      ],
+      "signed_weight": "3066877363.82185384966983930360456492051399800452254331929485944117038",
+      "attractive": true
+    },
+    "second": {
+      "pair": [
+        34,
+        41
+      ],
+      "signed_weight": "3066870381.158698772090552473705387960303170155571802759069649377202761",
+      "attractive": true
+    },
+    "best_opposite": {
+      "pair": [
+        11,
+        37
+      ],
+      "signed_weight": "-3047506844.083714912459564747459944346566417777094605499887143179976678",
+      "attractive": false
+    },
+    "relative_pair_margin": "0.00000227679894783141457705246086230019818256644",
+    "relative_sign_margin": "0.00631603988038176912257399835481787957660026",
+    "binary64_2norm_condition_estimate": 7572334450661.732,
+    "double_first_two": [
+      {
+        "pair": [
+          34,
+          41
+        ],
+        "signed_weight": "3066988477.473438739776611328125",
+        "attractive": true
+      },
+      {
+        "pair": [
+          11,
+          41
+        ],
+        "signed_weight": "3066984278.29936885833740234375",
+        "attractive": true
+      }
+    ]
+  },
+  {
+    "variant": "noise015_06",
+    "temperature": 0.48,
+    "assigned": "0.48",
+    "run": "C",
+    "shot": 389,
+    "winner": {
+      "pair": [
+        19,
+        20
+      ],
+      "signed_weight": "43845825.97260470784043982113225655492078486540331084432571947191379342",
+      "attractive": true
+    },
+    "second": {
+      "pair": [
+        20,
+        37
+      ],
+      "signed_weight": "-43845810.87345846871430587591221106249114993084808220133039142519652486",
+      "attractive": false
+    },
+    "best_opposite": {
+      "pair": [
+        20,
+        37
+      ],
+      "signed_weight": "-43845810.87345846871430587591221106249114993084808220133039142519652486",
+      "attractive": false
+    },
+    "relative_pair_margin": "0.000000344369068302196546190605560755758195471304",
+    "relative_sign_margin": "0.000000344369068302196546190605560755758195471304",
+    "binary64_2norm_condition_estimate": 6455479604.796641,
+    "double_first_two": [
+      {
+        "pair": [
+          19,
+          20
+        ],
+        "signed_weight": "43845824.147190965712070465087890625",
+        "attractive": true
+      },
+      {
+        "pair": [
+          20,
+          37
+        ],
+        "signed_weight": "-43845809.102331198751926422119140625",
+        "attractive": false
+      }
+    ]
+  }
+]

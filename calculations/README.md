@@ -31,6 +31,7 @@ Run `python -B check_results.py` for a read-only check with NumPy. It compares t
 | Competing minima at $N=21$ | Third case in [shell minima](shells/shell_minima.json) | Potential difference and ratio of peak densities |
 | Independent positions at $N=55$ | [Long runs](comparison/difference.csv) and [paired imaging analysis](comparison/paired.csv) | [Sampling and high-precision tests](control/README.md) |
 | Temperature assignment in Table S3 | [All crossings and simultaneous intervals](imaging/s3_crossings.json) | [Signs](imaging/s3_f11_signs.npz) and [verification](imaging/s3_crossings.py) |
+| Numerical precision of Table S3 | [12 rows](s3_precision/table_s3.csv) and [two pair changes](s3_precision/changes.csv) | [Full audit and replay](s3_precision/README.md) |
 | Imaging resolution and postselection | [Noise curves](imaging/imaging_noise.json) and [shot yield](comparison/statistics.json) | [Imaging protocol](imaging/README.md) and [precision audit](imaging/imaging_audit.json) |
 
 The columns for temperature use $\tau=k_{\rm B}T/(\hbar\omega)$. The [paired comparison](comparison/paired.csv) measures the effect of imaging noise using the same configurations in both conditions.
@@ -78,6 +79,10 @@ python -B comparison/plot.py --out figures
 ~~~
 
 Use the long runs to estimate the difference between ensembles without added noise. To isolate the effect of noise, use the paired short runs in panels (b) and (c).
+
+### Numerical precision in Table S3
+
+Run `python -B s3_precision/check_results.py` from this directory to rebuild all 12 rows from the saved classifications. Three extended-precision calculations agreed in all 1,215,000 evaluations of 45,000 short-run shots. The local binary64 replay differed in two strongest pairs and one sign. Extended precision reproduced all 675 archived counts and all 900,000 available individual signs, preserving the 14 crossings and 12 maximum absolute changes. See the [numerical methods and full replay](s3_precision/README.md).
 
 ### Temperature assignment in Table S3
 

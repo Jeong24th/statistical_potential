@@ -100,3 +100,9 @@ inverse and a fixed-point calculation with 210 fractional bits classify
 the strongest pair as repulsive, consistent with the archived count.
 The optional replay checks this shot at 210 bits. It is outside the
 crossing bracket and does not set the maximum absolute change.
+
+The [full precision audit](../s3_precision/README.md) extends that check to all
+27 evaluations per shot across the 12 rows. The second pair discrepancy
+occurred for run C, shot 220, in trial 7 at $\sigma=0.15\,a_0$ and
+$\tau=0.44$. Both pairs were attractive, so the trial count stayed at 971
+out of 1800. All 675 extended-precision counts match the earlier archive.

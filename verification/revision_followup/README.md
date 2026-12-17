@@ -56,6 +56,11 @@ Add `--output FILE` for a detailed JSON report. The default run only prints a su
 
 ## Reproducing Table S3
 
+The [precision audit](../../calculations/s3_precision/README.md) compares every
+short-run classification across three extended-precision implementations.
+The earlier checks of selected cold shots address conditioning and the signs of
+weaker pairs. The full audit concerns the strongest pair and its sign.
+
 The [original results](robustness.json) cover the unperturbed shots, noise widths
 $0.01$, $0.03$, $0.10$ and $0.30$ in units of $a_0$, assigned temperature errors
 and one missed atom. For the additional row at $0.15a_0$, see the

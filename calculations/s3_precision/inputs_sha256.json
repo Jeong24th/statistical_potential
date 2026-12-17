@@ -1,0 +1,10 @@
+{
+  "imaging/imaging_noise.json": "9b715e4b9e920a143bba2704ed43ccddfb5423aa4ca483ca6cf92ba66b149a11",
+  "imaging/imaging_signs.npz": "d29e8e1009bf77901955bbe68404ffb23d18df2f9b437552be589c07c52d2678",
+  "imaging/s3_crossings.json": "646fa419ec4a47af3719c72e9e520cdaf189ed973ef7af0de57ba21a26dda5b9",
+  "imaging/s3_f11_signs.npz": "1c3ccf151a9088a7e2563bbb2d0241cba89c8c4e65312d246191c3f2fe0d037b",
+  "inputs/short/robust_A.npz": "eb7e6cfd397d06e0948ca88a2b3f4c2b874597471f13ad51db5a3dec547fa58e",
+  "inputs/short/robust_B.npz": "ef1fab36d736aee63dfb3fa20108c8ed83dfc94bec995c71afed949b29709029",
+  "inputs/short/robust_C.npz": "8a153f28f287876caef3fc4abd0d8202ded475add11be56fbee3a4e70e9572af",
+  "inputs/short/robustness.json": "062f15f26307aaeaab2816b06483df9d3bcabb679591e59a71d5f79d6771da14"
+}

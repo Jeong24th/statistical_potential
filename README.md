@@ -45,6 +45,13 @@ gives a simultaneous 95% interval of [−0.0367, 0.0533] for the change of +0.00
 See [ensemble runs](mc_ensemble/README.md) and
 [robustness checks](verification/revision_followup/README.md).
 
+The [Table S3 precision audit](calculations/s3_precision/README.md) covers
+1,215,000 classifications of the same 45,000 gas shots. Three extended-precision
+calculations agreed. Two strongest pairs and one sign differed from a local
+binary64 replay. All 675 archived counts, 14 crossings and 12 maximum absolute
+changes were reproduced. Run `python -B calculations/s3_precision/check_results.py`
+to check the saved results without the original coordinates.
+
 ## Supplementary Note 7 checks
 
 Supplementary Note 7 has five sections: definition and sign convention;

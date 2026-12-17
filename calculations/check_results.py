@@ -2,6 +2,8 @@
 import csv
 import hashlib
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -171,3 +173,4 @@ if __name__ == "__main__":
     check_paired()
     check_plot_sources()
     check_triangles()
+    subprocess.run([sys.executable, "-B", str(ROOT / "s3_precision/check_results.py")], check=True)

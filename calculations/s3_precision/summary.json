@@ -1,0 +1,346 @@
+{
+  "total": 1215000,
+  "conditions": 12,
+  "temperatures": 25,
+  "shots_per_temperature": 1800,
+  "independent_perturbations_at_015": 16,
+  "groups": 27,
+  "pair_code": "55*i+j, zero based, i<j in retained array",
+  "index": "Run A,B,C, zero-based local sample 0..599",
+  "reference": "binary64 local replay",
+  "high_precision": "quad",
+  "source_sha256": {
+    "robust_A.npz": "eb7e6cfd397d06e0948ca88a2b3f4c2b874597471f13ad51db5a3dec547fa58e",
+    "robust_B.npz": "ef1fab36d736aee63dfb3fa20108c8ed83dfc94bec995c71afed949b29709029",
+    "robust_C.npz": "8a153f28f287876caef3fc4abd0d8202ded475add11be56fbee3a4e70e9572af"
+  },
+  "checks": {
+    "dd": {
+      "different_winners": 0,
+      "different_signs": 0,
+      "different_second_pairs": 0,
+      "max_abs_signed_gap_discrepancy": 0.0
+    },
+    "chol": {
+      "different_winners": 0,
+      "different_signs": 0,
+      "different_second_pairs": 0,
+      "max_abs_signed_gap_discrepancy": 3.83026943495679e-15
+    },
+    "deep.csv": {
+      "checked": 677,
+      "max_signed_gap_deviation": 1.5265566588595902e-16
+    },
+    "deep_suspects.csv": {
+      "checked": 3068,
+      "max_signed_gap_deviation": 1.8474805019152996e-16
+    },
+    "deep_80.csv": {
+      "checked": 10,
+      "max_signed_gap_deviation": 8.500145032286355e-17
+    }
+  },
+  "archived_count_matches": 675,
+  "archived_individual_matches": 900000,
+  "archived_run_counts": 1500,
+  "archive_run_sd_matches": 275,
+  "archive_retention_matches": 100,
+  "changes": [
+    {
+      "variant": "Tx0.8",
+      "temperature": 0.44,
+      "run": "C",
+      "shot": 52,
+      "seed": "",
+      "pair64": [
+        0,
+        20
+      ],
+      "pair_high": [
+        20,
+        27
+      ],
+      "attractive64": true,
+      "attractive_high": false,
+      "runner_up": [
+        0,
+        20
+      ],
+      "signed_gap": -6.448404982654755e-05,
+      "pair_margin": 6.448404982654755e-05,
+      "archived_count": 1032,
+      "binary64_count": 1033,
+      "high_count": 1032
+    },
+    {
+      "variant": "noise015_06",
+      "temperature": 0.44,
+      "run": "C",
+      "shot": 220,
+      "seed": 20261222,
+      "pair64": [
+        34,
+        41
+      ],
+      "pair_high": [
+        11,
+        41
+      ],
+      "attractive64": true,
+      "attractive_high": true,
+      "runner_up": [
+        34,
+        41
+      ],
+      "signed_gap": 0.006316039880381684,
+      "pair_margin": 2.2767989478318415e-06,
+      "archived_count": 971,
+      "binary64_count": 971,
+      "high_count": 971
+    }
+  ],
+  "total_pair_changes": 2,
+  "total_sign_changes": 1,
+  "minima": {
+    "opposite_sign": {
+      "variant": "noise015_06",
+      "temperature": 0.48,
+      "run": "C",
+      "shot": 389,
+      "seed": 20261222,
+      "relative_gap": 3.4436906830980004e-07,
+      "pair": [
+        19,
+        20
+      ]
+    },
+    "any_competitor": {
+      "variant": "noise015_06",
+      "temperature": 0.48,
+      "run": "C",
+      "shot": 389,
+      "seed": 20261222,
+      "relative_gap": 3.4436906830980004e-07,
+      "pair": [
+        19,
+        20
+      ]
+    }
+  },
+  "unique_deeper_checks": 3742,
+  "table": [
+    {
+      "variant": "base",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.639",
+      "max_abs_change": 0.0,
+      "max_at_tau": "",
+      "true_tau": "0.6389361702",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 8.63099030941046e-06,
+      "min_relative_sign_margin": 4.548492005773349e-05
+    },
+    {
+      "variant": "noise0.01",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.635",
+      "max_abs_change": 0.012222222222222223,
+      "max_at_tau": "0.44, 0.62",
+      "true_tau": "0.6354022989",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 3.1494326927004106e-06,
+      "min_relative_sign_margin": 4.715958124478723e-06
+    },
+    {
+      "variant": "noise0.03",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.671",
+      "max_abs_change": 0.02722222222222222,
+      "max_at_tau": "0.55",
+      "true_tau": "0.6708411215",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 8.462401497545718e-06,
+      "min_relative_sign_margin": 1.237537972372977e-05
+    },
+    {
+      "variant": "noise0.1",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.642",
+      "max_abs_change": 0.055,
+      "max_at_tau": "0.55",
+      "true_tau": "0.6416216216",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 4.587674491237179e-07,
+      "min_relative_sign_margin": 4.587674491237179e-07
+    },
+    {
+      "variant": "noise0.15",
+      "evaluations": 720000,
+      "changed_sign": 0,
+      "changed_pair": 1,
+      "crossings": "0.650",
+      "max_abs_change": 0.058645833333333335,
+      "max_at_tau": "0.55",
+      "true_tau": "0.6501705757",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 3.4436906830980004e-07,
+      "min_relative_sign_margin": 3.4436906830980004e-07
+    },
+    {
+      "variant": "noise0.3",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.660",
+      "max_abs_change": 0.12277777777777778,
+      "max_at_tau": "1.0",
+      "true_tau": "0.6600000000",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 1.8867224500107546e-06,
+      "min_relative_sign_margin": 1.8867224500107546e-06
+    },
+    {
+      "variant": "Tx0.9",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.731 (0.658)",
+      "max_abs_change": 0.08611111111111111,
+      "max_at_tau": "1.0",
+      "true_tau": "0.7308333333",
+      "assigned_tau": "0.6577500000",
+      "min_relative_pair_margin": 2.25719957848939e-06,
+      "min_relative_sign_margin": 7.105849425298658e-06
+    },
+    {
+      "variant": "Tx1.1",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.578 (0.636), 0.589 (0.648), 0.606 (0.667)",
+      "max_abs_change": 0.08388888888888889,
+      "max_at_tau": "0.8",
+      "true_tau": "0.5783200000, 0.5893333333, 0.6061538462",
+      "assigned_tau": "0.6361520000, 0.6482666667, 0.6667692308",
+      "min_relative_pair_margin": 3.9330148585221604e-07,
+      "min_relative_sign_margin": 3.9330148585221604e-07
+    },
+    {
+      "variant": "Tx0.8",
+      "evaluations": 45000,
+      "changed_sign": 1,
+      "changed_pair": 1,
+      "crossings": "0.828 (0.662)",
+      "max_abs_change": 0.1811111111111111,
+      "max_at_tau": "1.0",
+      "true_tau": "0.8280701754",
+      "assigned_tau": "0.6624561404",
+      "min_relative_pair_margin": 1.4360903026805608e-06,
+      "min_relative_sign_margin": 1.4360903026805608e-06
+    },
+    {
+      "variant": "Tx1.2",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.558 (0.670)",
+      "max_abs_change": 0.15722222222222224,
+      "max_at_tau": "0.8",
+      "true_tau": "0.5580281690",
+      "assigned_tau": "0.6696338028",
+      "min_relative_pair_margin": 1.0210440186944374e-05,
+      "min_relative_sign_margin": 1.0210440186944374e-05
+    },
+    {
+      "variant": "missed1",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.637",
+      "max_abs_change": 0.02666666666666667,
+      "max_at_tau": "0.52",
+      "true_tau": "0.6372631579",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 5.312539609938086e-06,
+      "min_relative_sign_margin": 1.5384067426449173e-05
+    },
+    {
+      "variant": "missed1_noise0.03",
+      "evaluations": 45000,
+      "changed_sign": 0,
+      "changed_pair": 0,
+      "crossings": "0.636",
+      "max_abs_change": 0.027777777777777776,
+      "max_at_tau": "0.7",
+      "true_tau": "0.6356363636",
+      "assigned_tau": "",
+      "min_relative_pair_margin": 9.906119075402182e-06,
+      "min_relative_sign_margin": 9.906119075402182e-06
+    }
+  ],
+  "total_crossings": 14,
+  "noise015_crossings": [
+    [
+      0.6379310344827587
+    ],
+    [
+      0.6485714285714286
+    ],
+    [
+      0.6141538461538462,
+      0.6331034482758621,
+      0.6456603773584906
+    ],
+    [
+      0.646
+    ],
+    [
+      0.665
+    ],
+    [
+      0.64
+    ],
+    [
+      0.635
+    ],
+    [
+      0.6354545454545455
+    ],
+    [
+      0.6190163934426229,
+      0.6254545454545455,
+      0.6427906976744187
+    ],
+    [
+      0.6346666666666667
+    ],
+    [
+      0.626,
+      0.6531250000000001,
+      0.6762790697674419
+    ],
+    [
+      0.6556923076923077
+    ],
+    [
+      0.6270833333333333
+    ],
+    [
+      0.6637735849056604
+    ],
+    [
+      0.6804
+    ],
+    [
+      0.6734736842105263
+    ]
+  ]
+}
