@@ -60,8 +60,8 @@ def panel(ax, x3, attractive, title):
     # Particle 3
     ax.plot(*x3, 'o', ms=12, color='#1f4e8c',
             markeredgecolor='black', markeredgewidth=0.8, zorder=6)
-    ax.text(x3[0]+0.18, x3[1]+0.18, r'$\vec{x}_3$', fontsize=13,
-            ha='left', va='bottom')
+    ax.text(x3[0]+0.28, x3[1]+(0.08 if attractive else 0.0), r'$\vec{x}_3$', fontsize=13,
+            ha='left', va='center')
     # Distance lines from x3
     for xt in (x1, x2):
         ax.plot([x3[0], xt[0]], [x3[1], xt[1]],
@@ -73,7 +73,7 @@ def panel(ax, x3, attractive, title):
         start = x1 + 0.18 * direction
         end = start + 0.55 * direction
         col = '#CC0000'
-        # Place label outside the sphere (above) so it does not occlude x_3
+        # Place the label above the circle to keep particle 3 visible.
         flabel_xy = (start[0]-0.05, 1.20)
         flabel_text = r'$\vec{F}_{2\to 1}$ (attractive)'
     else:
@@ -81,14 +81,14 @@ def panel(ax, x3, attractive, title):
         start = x1 - 0.18 * direction
         end = start - 0.55 * direction
         col = '#1f4e8c'
-        flabel_xy = (start[0]-0.40, start[1]+0.30)
+        flabel_xy = (-2.02, 1.20)
         flabel_text = r'$\vec{F}_{2\to 1}$ (repulsive)'
     arrow = FancyArrowPatch(start, end, color=col, **arrow_kw)
     ax.add_patch(arrow)
     ax.text(*flabel_xy, flabel_text, fontsize=11, color=col,
             ha='left', va='bottom', zorder=7,
             bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='none', alpha=0.85))
-    # By symmetry, mirror force on particle 2 (smaller arrow)
+    # The force on particle 2 has equal magnitude and opposite direction.
     if attractive:
         start2 = x2 - 0.18 * direction
         end2 = start2 - 0.55 * direction
@@ -99,7 +99,9 @@ def panel(ax, x3, attractive, title):
     ax.add_patch(arrow2)
 
     ax.set_xlim(-2.2, 2.2); ax.set_ylim(-1.6, 1.8); ax.set_aspect('equal')
-    ax.set_xlabel(r'$x/\ell$'); ax.set_ylabel(r'$y/\ell$')
+    ax.set_xlabel(r'$x/\ell$')
+    if ax is axes[0]:
+        ax.set_ylabel(r'$y/\ell$')
     ax.set_title(title, fontsize=12)
 
 # Left panel: x_3 OUTSIDE the antipodal sphere
