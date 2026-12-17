@@ -22,6 +22,12 @@ ladder with the temperature-dependent swap rule described in Methods.
 - `out/N55_summary.json`, `out/N6_summary.json` — per-temperature diagnostics and
   observables (acceptance, tau, ESS, R-hat, bond statistics, modality tests).
 
+The N=55 archives store seven measurements per shot. The
+[Fig. S21 audit](../calculations/s21_precision/README.md) reconstructed the
+coordinates from the original seeds (A mixed 1001, B random 2002, C crystal 3003)
+and reproduced all 1,575,000 archived values bit for bit. It verifies the
+strongest-pair classification on these positions at extended precision.
+
 ## Reproduce
 
 From this directory, run the validation and analyze the archived chains:

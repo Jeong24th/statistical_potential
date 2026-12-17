@@ -174,3 +174,4 @@ if __name__ == "__main__":
     check_plot_sources()
     check_triangles()
     subprocess.run([sys.executable, "-B", str(ROOT / "s3_precision/check_results.py")], check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT / "s21_precision/check_results.py")], check=True)

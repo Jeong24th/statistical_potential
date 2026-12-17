@@ -32,6 +32,7 @@ Run `python -B check_results.py` for a read-only check with NumPy. It compares t
 | Independent positions at $N=55$ | [Long runs](comparison/difference.csv) and [paired imaging analysis](comparison/paired.csv) | [Sampling and high-precision tests](control/README.md) |
 | Temperature assignment in Table S3 | [All crossings and simultaneous intervals](imaging/s3_crossings.json) | [Signs](imaging/s3_f11_signs.npz) and [verification](imaging/s3_crossings.py) |
 | Numerical precision of Table S3 | [12 rows](s3_precision/table_s3.csv) and [two pair changes](s3_precision/changes.csv) | [Full audit and replay](s3_precision/README.md) |
+| Numerical precision of Fig. S21 | [All temperatures](s21_precision/all_temperatures.csv) and [20 changed cases](s21_precision/controls_changes.csv) | [Methods and verification](s21_precision/README.md) |
 | Imaging resolution and postselection | [Noise curves](imaging/imaging_noise.json) and [shot yield](comparison/statistics.json) | [Imaging protocol](imaging/README.md) and [precision audit](imaging/imaging_audit.json) |
 
 The columns for temperature use $\tau=k_{\rm B}T/(\hbar\omega)$. The [paired comparison](comparison/paired.csv) measures the effect of imaging noise using the same configurations in both conditions.
@@ -87,6 +88,10 @@ Run `python -B s3_precision/check_results.py` from this directory to rebuild all
 ### Temperature assignment in Table S3
 
 Run `python -B imaging/s3_crossings.py` from this directory. The script checks all six crossings across the four temperature offsets. It also reproduces the simultaneous interval for the small rise at $f=1.1$ from the archived classifications. See the [method and replay instructions](imaging/README.md#temperature-assignment-in-table-s3).
+
+### Numerical precision in Fig. S21
+
+Run `python -B s21_precision/check_results.py` to verify the saved classifications and repeat the bootstrap. The [full audit](s21_precision/README.md) covers 225,000 long-run gas shots and 500,000 independent controls, each control evaluated before and after noise. All 17 sign corrections were already included in the original analysis. Two controls outside the initial screen changed strongest pair without changing sign. All 100 joint counts and all figure estimates and band endpoints were reproduced.
 
 ### Paired analysis for Fig. S21
 

@@ -51,4 +51,6 @@ The extended-precision calculation changed 7 of 1,968 screened clean shots and 1
 
 An additional double-precision Cholesky calculation on all 120,000 classifications at the three lowest temperatures disagreed with the initial inversion or failed to factorize the matrix in 18 cases. All 18 were already covered by the high-precision screen.
 
+The [full Fig. S21 precision audit](../s21_precision/README.md) extends the earlier screening to all 500,000 controls before and after adding noise. The same 17 sign changes were found. Outside the original screen one pair changed before noise and one after noise, both with unchanged signs. All four paired counts at each temperature agree with the original analysis. The [affected controls](../s21_precision/controls_changes.csv) include both pair and sign comparisons.
+
 The control probability fluctuates around one half at low temperatures. The crossings listed in `validation.json` are all sign changes from linear interpolation of the sampled points. They do not identify a unique crossover temperature.

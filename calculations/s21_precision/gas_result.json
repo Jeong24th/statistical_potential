@@ -1,0 +1,32 @@
+{
+  "gas": {
+    "evaluations": 225000,
+    "agreement_with_quad": {
+      "dd": {
+        "first": 0,
+        "second": 0,
+        "sign": 0,
+        "gap_max_abs": 0.0
+      },
+      "chol": {
+        "first": 0,
+        "second": 0,
+        "sign": 0,
+        "gap_max_abs": 1.8735013540549517e-16
+      }
+    },
+    "raw_count": 68192,
+    "high_count": 68192,
+    "pair_changes": 0,
+    "sign_changes": 0,
+    "both": 0,
+    "either": 0,
+    "vs_reference_sign_mismatch": 0,
+    "min_pair_margin": 6.113229495086321e-07,
+    "min_sign_margin": 6.113229495086321e-07,
+    "largest_raw_net_change": 0.0,
+    "fixed210": 143,
+    "mp80": 2,
+    "max_gap_deviation": 1.8561541192951836e-16
+  }
+}

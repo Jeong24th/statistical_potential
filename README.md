@@ -32,7 +32,7 @@ The N = 55 cache uses the archived 80-digit pair forces rounded to binary64, inc
 
 The `mc_ensemble/` directory contains the Metropolis sampler with replica exchange
 described in Methods ("Ensemble Monte Carlo") and Supplementary Note 8. It includes
-the raw chains for the N=55 production runs and the N=6 comparison, and the scripts
+the recorded observables for the N=55 and N=6 runs and the scripts
 for Figs. S19 and S20. The three long N=55 runs give a pooled crossover at
 $k_{\rm B}T_\times/(\hbar\omega)=0.661$ (95% block-bootstrap interval 0.653–0.671).
 The radial densities show no resolved second peak across the structural level crossings.
@@ -51,6 +51,13 @@ calculations agreed. Two strongest pairs and one sign differed from a local
 binary64 replay. All 675 archived counts, 14 crossings and 12 maximum absolute
 changes were reproduced. Run `python -B calculations/s3_precision/check_results.py`
 to check the saved results without the original coordinates.
+
+The [Fig. S21 precision audit](calculations/s21_precision/README.md) covers
+all 225,000 long-run gas shots and the same 500,000 independent controls
+before and after imaging noise. The original screening captured all 17 sign
+corrections. Two further changes of strongest pair outside the screen left
+the signs unchanged. Run `python -B calculations/s21_precision/check_results.py`
+to check the saved decisions and reproduce the simultaneous bands.
 
 ## Supplementary Note 7 checks
 
