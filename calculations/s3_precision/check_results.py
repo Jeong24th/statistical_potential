@@ -229,6 +229,27 @@ def deeper(temps, high, pair, second, old, old_pair, changes, summary):
             assert_equal(case["winner"]["attractive"], bool(high[idx]))
 
 
+def cold_checks(folder, temps, high, pair, old, old_pair):
+    source = folder / "shot_precision_check.json"
+    if not source.is_file():
+        source = HERE.parent / "inputs/short/shot_precision_check.json"
+    if not source.is_file():
+        source = HERE.parents[1] / "verification/revision_followup/shot_precision_check.json"
+    checks = json.loads(source.read_text(encoding="utf-8-sig"))
+    assert_equal((checks["dps"], len(checks["cases"])), (50, 12))
+    selected = set()
+    for case in checks["cases"]:
+        assert_equal(case["T_true"], 0.4)
+        variant = {0.4: "base", 0.32: "Tx0.8"}[case["T_assigned"]]
+        shot = "ABC".index(case["run"]) * 600 + case["sample_index"]
+        idx = NAMES.index(variant), list(temps).index(case["T_true"]), shot
+        selected.add(idx)
+        for key, flags, codes in [("64", old, old_pair), ("_high", high, pair)]:
+            assert_equal(list(divmod(int(codes[idx]), 55)), case["strongest" + key])
+            assert_equal(bool(flags[idx]), case["attractive" + key])
+    assert_equal((len(selected), sum(k == 0 for k, _, _ in selected)), (12, 6))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--robustness", type=Path, help="path to the earlier robustness.json")
@@ -246,6 +267,7 @@ def main():
     assert_array_equal(temps, reference["temperatures"])
     old, old_pair, _ = decisions("reference.npz", temps)
     high, pair, second = decisions("high_precision.npz", temps)
+    cold_checks(path.parent, temps, high, pair, old, old_pair)
     changes = pair != old_pair, high != old
     assert_equal((high.size, changes[0].sum(), changes[1].sum()), (1215000, 2, 1))
     assert_equal((summary["total"], summary["total_pair_changes"], summary["total_sign_changes"]),
@@ -265,7 +287,7 @@ def main():
     deeper(temps, high, pair, second, old, old_pair, changes, summary)
     table(temps, raw["variants"], noise, offsets, high, old, changes, summary)
     print("Verified 1,215,000 decisions (2 pair changes, 1 sign change vs binary64),")
-    print("675 archived counts, 900,000 archived flags, 12 rows, 14 crossings,")
+    print("675 archived counts, 900,000 array entries, 12 cold checks, 12 curves, 14 crossings,")
     print("3,742 distinct deeper checks including 10 at 256 fractional bits.")
 
 

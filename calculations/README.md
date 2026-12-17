@@ -82,7 +82,7 @@ Use the long runs to estimate the difference between ensembles without added noi
 
 ### Numerical precision in Table S3
 
-Run `python -B s3_precision/check_results.py` from this directory to rebuild all 12 rows from the saved classifications. Three extended-precision calculations agreed in all 1,215,000 evaluations of 45,000 short-run shots. The local binary64 replay differed in two strongest pairs and one sign. Extended precision reproduced all 675 archived counts and all 900,000 available individual signs, preserving the 14 crossings and 12 maximum absolute changes. See the [numerical methods and full replay](s3_precision/README.md).
+Run `python -B s3_precision/check_results.py` from this directory to rebuild all 12 curves from the saved classifications. Three extended-precision calculations agreed in all 1,215,000 evaluations of 45,000 short-run shots. The local binary64 replay differed in two strongest pairs and one sign. Extended precision reproduced all 675 archived counts and all 900,000 entries in the archived sign arrays, preserving the 14 crossings and 12 maximum absolute changes. See the [numerical methods and full replay](s3_precision/README.md).
 
 ### Temperature assignment in Table S3
 

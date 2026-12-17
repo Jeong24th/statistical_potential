@@ -2,7 +2,7 @@
 
 The same 45,000 short-run gas configurations were used throughout. For each of
 25 temperatures, runs A, B and C each contributed 600 configurations. Eleven
-rows use one evaluation per shot. The row at $\sigma=0.15\,a_0$ averages
+conditions use one evaluation per shot. The condition at $\sigma=0.15\,a_0$ averages
 16 independent noise realizations per shot. Thus the 12 curves comprise
 $45{,}000\times(11+16)=1{,}215{,}000$ classifications. Repeating a shot under
 different conditions does not increase the number of independent gas samples.
@@ -27,7 +27,10 @@ The sole sign difference amounts to $1/1800$ and lies away from the relevant
 crossing and maximum. The earlier archive preserves the pooled count at
 $f=0.8$, so an individual historical sign for shot 52 cannot be inferred.
 All 675 archived counts (27 evaluations at 25 temperatures) and all 900,000
-available archived individual signs agree with the extended-precision results.
+entries in the archived sign arrays agree with the extended-precision results.
+A separate file records 12 spot checks at $\tau=0.4$. Six baseline entries
+overlap the arrays and six at $f=0.8$ supplement them. The strongest pair and
+sign agree in all 12 checks. None concerns the disputed shot at $\tau=0.44$.
 All 14 crossings across the 12 curves and all 12 maximum absolute changes
 relative to the baseline, including zero for the baseline, are unchanged.
 The three crossings at $f=1.1$ count once each. True and assigned temperatures
@@ -43,8 +46,8 @@ python -B s3_precision/check_results.py
 
 The [checker](check_results.py) reconstructs the counts and curves, checks
 the archived signs and summaries, interpolates every crossing and verifies
-the deeper checks. It reads the earlier robustness.json from the repository
-or extracted calculation archive. Use `--robustness PATH` for another location.
+the deeper checks. It reads the earlier `robustness.json` and `shot_precision_check.json`
+from the repository or extracted calculation archive. Use `--robustness PATH` for another location.
 This check uses saved decisions and needs no positions or matrix inversions.
 
 - [Summary](summary.json), [per-trial counts](cells.csv), [curves](curves.csv) and

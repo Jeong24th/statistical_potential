@@ -38,6 +38,8 @@ def stage(out, short):
         target.parent.mkdir(exist_ok=True, parents=True)
         target.write_bytes(data)
     cold = HERE.parents[1] / "verification/revision_followup/shot_precision_check.json"
+    if not cold.is_file():
+        cold = short / "shot_precision_check.json"
     if cold.is_file():
         shutil.copyfile(cold, out / "data/archive/inputs/short" / cold.name)
     for src in (HERE / "replay").iterdir():
