@@ -1,9 +1,10 @@
 # Thermal-ensemble Monte Carlo (Supplementary Note 8 and Methods)
 
-Direct sampling of the exact configurational distribution exp(-beta_phi V_total) of the
-classical dual (positive weight; no sign problem), using single-particle Metropolis moves
-(step sizes adapted during burn-in only) plus replica exchange across the temperature
-ladder with the temperature-dependent swap rule described in Methods.
+The sampler draws configurations from the equilibrium density proportional to
+$e^{-\beta_\varphi V_{\mathrm{total}}}$. The weight is positive for distinct particle
+positions and vanishes when two particles coincide. We use single-particle
+Metropolis moves with step sizes adapted only during burn-in, and replica
+exchange with the temperature-dependent swap rule described in Methods.
 
 ## Files
 
@@ -37,9 +38,16 @@ From this directory, run the validation and analyze the archived chains:
     python ../verification/revision_followup/mc_sampling_diagnostics.py --long-runs
     python make_si_figs.py
 
-To generate an additional N=55 chain on the same 25-temperature grid:
+The command below replays the archived N=55 run A on the same 25-temperature
+grid and writes the result to a separate file. The replay uses the same seed
+and initialization as run A. Do not pool it with the archived runs as an
+independent sample.
 
     python mc_ensemble.py run --N 55 --temps "0.40,0.44,0.48,0.52,0.55,0.58,0.60,0.62,0.64,0.67,0.70,0.75,0.80,0.90,1.00,1.15,1.30,1.40,1.45,1.50,1.55,1.60,1.70,1.85,2.00" --burn 5000 --sweeps 30000 --thin 10 --init mixed --seed 1001 --run-id N55-example --out out/example_N55.npz
+
+For an independent run, choose a new `--seed` (the archived runs use 1001,
+2002 and 3003) and a separate `--out` path. Changing `--run-id` alone only
+changes the label.
 
 For N=55, the pooled probability that the strongest canonical bond is
 attractive crosses one half at $k_{\rm B}T_\times/(\hbar\omega)=0.661$
